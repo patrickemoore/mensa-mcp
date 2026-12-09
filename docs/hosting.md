@@ -27,7 +27,7 @@ and deploys from GitHub Actions. Expected bill and the hard spending limit:
 | Container env | `PORT` | Set by Cloud Run |
 | Container env | `FASTMCP_STATELESS_HTTP` | `true`: no MCP session state to lose on scale to zero |
 | Container env | `MENSA_MCP_BASE_URL`, `MENSA_MCP_BUDGET_SERVICE_ACCOUNT`, `GOOGLE_CLOUD_PROJECT` | Enable and configure `/budget` |
-| Repository variables | `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER` | Turn on the deploy job and the Ops workflow |
+| Workflows | project `mensa-mcp-zurich`, number `995004435250` | Written into `ci.yml`, `ops.yml` and `live.yml` (neither is secret: the number is part of the public URL) |
 
 ## One-time setup
 
@@ -41,8 +41,8 @@ and deploys from GitHub Actions. Expected bill and the hard spending limit:
    Workload Identity Federation: only CI on pushes to `main` and manual runs of the Ops
    workflow, no keys. In a Google Workspace organization it also allows the Cloud Billing
    publisher grant that domain restricted sharing would otherwise refuse.
-2. Set the repository variables `GCP_PROJECT_ID` and `GCP_PROJECT_NUMBER` (the script
-   prints both).
+2. Put the project ID and number the script prints into `ci.yml`, `ops.yml` and `live.yml`.
+   The public instance uses `mensa-mcp-zurich` (number `995004435250`).
 
 ## Deploys
 

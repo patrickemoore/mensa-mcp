@@ -32,9 +32,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: uv run pytest -m live -v tests/live/test_live_http.py
       - name: Every tool on the public Cloud Run instance
-        if: ${{ !cancelled() && vars.GCP_PROJECT_NUMBER != '' }}
+        if: ${{ !cancelled() }}
         env:
-          MENSA_MCP_URL: https://mensa-mcp-${{ vars.GCP_PROJECT_NUMBER }}.europe-west6.run.app/mcp
+          MENSA_MCP_URL: https://mensa-mcp-995004435250.europe-west6.run.app/mcp
         run: uv run pytest -m live -v tests/live/test_live_http.py
       - name: Fixture recorder still works
         if: ${{ !cancelled() }}
