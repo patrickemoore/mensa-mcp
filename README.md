@@ -55,6 +55,11 @@ For Claude Desktop, add this to `claude_desktop_config.json` and restart it:
 To serve it over streamable HTTP instead (for a remote connector), run
 `mensa-mcp --http --host 0.0.0.0 --port 8000`; the endpoint is `/mcp`.
 
+### Hosted
+
+A public instance runs on Google Cloud Run in Zurich, scales to zero and has a hard spending
+cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cost.md).
+
 ### Inside another server
 
 ```python
@@ -82,7 +87,8 @@ every canteen against the live sites, and its last run shows on the Actions tab.
 - Allergen data comes from the operators. If you have an allergy, confirm at the counter.
 
 More: [design](docs/design.md) · [data and allergens](docs/data.md) ·
-[sources and their rules](docs/sources.md) · [development](docs/development.md)
+[sources and their rules](docs/sources.md) · [hosting](docs/hosting.md) ·
+[cost](docs/cost.md) · [development](docs/development.md)
 
 ## Disclaimer
 
