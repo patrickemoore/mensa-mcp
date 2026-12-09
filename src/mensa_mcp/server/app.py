@@ -1,4 +1,4 @@
-"""Build the FastMCP server and add the mensa tools to it."""
+"""Build the FastMCP server."""
 
 from __future__ import annotations
 

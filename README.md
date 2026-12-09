@@ -6,11 +6,13 @@ gluten-free lunch at ETH Zentrum, and it reads the current menus for you.
 
 No account or login is needed, because both universities publish their menus openly.
 
-![Architecture: an MCP client talks to mensa-mcp, which reads UZH menus from food2050 and ETH menus from cookpit, with a one-hour in-memory cache](docs/architecture.svg)
+![Architecture: an MCP client talks to mensa-mcp, which reads UZH menus from food2050 and ETH menus from cookpit, with a one-hour in-memory cache](https://raw.githubusercontent.com/patrickemoore/mensa-mcp/main/docs/architecture.svg)
 
 UZH canteens are run by ZFV and publish on food2050, whose pages embed the menu as
 structured data. ETH canteens publish through ETH's cookpit service, which returns JSON.
 Responses are cached for an hour, with at most four requests in flight.
+
+<!-- mcp-name: io.github.patrickemoore/mensa-mcp -->
 
 ## What it does
 
