@@ -1,39 +1,38 @@
 # mensa-mcp
 
-An [MCP](https://modelcontextprotocol.io) server that answers "what's for lunch?" for the
-canteens of the University of Zurich (UZH) and ETH Zurich. Ask Claude or ChatGPT for today's
-vegan options on Irchel, or the cheapest meal at ETH Zentrum without gluten, and it reads the
-current menus for you.
+An [MCP](https://modelcontextprotocol.io) server for the canteens of the University of Zurich
+(UZH) and ETH Zurich. Ask Claude or ChatGPT what's vegan on Irchel today, or for the cheapest
+gluten-free lunch at ETH Zentrum, and it reads the current menus for you.
 
-It needs no account and no login: both universities publish their menus openly. Run it on
-your own computer, host it as a public connector, or add its tools to another server such as
-[olat-mcp](https://github.com/patrickemoore/olat-mcp).
+No account or login is needed, because both universities publish their menus openly.
+
+![Architecture: an MCP client talks to mensa-mcp, which reads UZH menus from food2050 and ETH menus from cookpit, with a one-hour in-memory cache](https://raw.githubusercontent.com/patrickemoore/mensa-mcp/main/docs/architecture.svg)
+
+UZH canteens are run by ZFV and publish on food2050, whose pages embed the menu as
+structured data. ETH canteens publish through ETH's cookpit service, which returns JSON.
+Responses are cached for an hour, with at most four requests in flight.
+
+<!-- mcp-name: io.github.patrickemoore/mensa-mcp -->
 
 ## What it does
 
-| Tool | Returns | Read-only |
-| --- | --- | --- |
-| `list_mensas` | Canteens that publish menus (17 UZH, 15 ETH), filtered by campus or university | yes |
-| `get_menu` | One canteen's dishes for a day: line, description, vegan/vegetarian, allergens, student/staff/external prices | yes |
-| `find_meal` | Dishes across all canteens matching filters: campus, text, vegan, vegetarian, allergens to avoid, maximum student price | yes |
-| `search` | Today's menus matching a dish or canteen name (for ChatGPT connectors) | yes |
-| `fetch` | One menu as a text document, by the id `search` returned (for ChatGPT connectors) | yes |
+| Tool | Returns |
+| --- | --- |
+| `list_mensas` | Canteens that publish menus (17 UZH, 15 ETH), by campus or university |
+| `get_menu` | One canteen's dishes for a day: line, description, vegan or vegetarian, allergens, prices for students, staff and guests |
+| `find_meal` | Matching dishes across all canteens: campus, text, vegan, vegetarian, allergens to avoid, maximum student price |
+| `search` | Today's menus matching a dish or canteen name (for ChatGPT connectors) |
+| `fetch` | One menu as a text document, by the id `search` returned (for ChatGPT connectors) |
 
-Dates default to today in Zurich and accept `YYYY-MM-DD`, `today` or `tomorrow`. Allergens
-use one vocabulary for both universities (the 14 allergens Swiss law names), so "no milk"
-works the same at UZH and ETH. Details in [docs/data.md](docs/data.md).
-
-Where the data comes from:
-
-- **UZH** canteens are run by ZFV and publish on food2050. Their pages embed the menu as
-  structured data, which the server reads with a plain HTTP request.
-- **ETH** canteens publish through ETH's cookpit service, which returns JSON.
-
-Responses are cached for an hour, and requests are limited to four at a time.
+All tools are read-only. Dates default to today in Zurich and accept `YYYY-MM-DD`, `today`
+or `tomorrow`. Allergens use the 14 that Swiss law names, mapped the same way for both
+universities, so "no milk" means the same thing at UZH and ETH. See
+[docs/data.md](docs/data.md).
 
 ## Quick setup
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Then, for Claude Code:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then add the server
+to Claude Code:
 
 ```sh
 claude mcp add mensa -- uvx --from git+https://github.com/patrickemoore/mensa-mcp mensa-mcp
@@ -52,16 +51,13 @@ For Claude Desktop, add this to `claude_desktop_config.json` and restart it:
 }
 ```
 
-To serve it over streamable HTTP instead (for a remote connector), run
-`mensa-mcp --http --host 0.0.0.0 --port 8000`; the endpoint is `/mcp`.
+To run it as a remote connector over streamable HTTP, use
+`mensa-mcp --http --host 0.0.0.0 --port 8000`. The endpoint is `/mcp`.
 
-### Inside another server
+### Hosted
 
-```python
-from mensa_mcp.server.app import register
-
-register(my_fastmcp_server)  # adds list_mensas, get_menu, find_meal, search, fetch
-```
+A public instance runs on Google Cloud Run in Zurich, scales to zero and has a hard spending
+cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cost.md).
 
 ## Check that it works
 
@@ -69,23 +65,26 @@ register(my_fastmcp_server)  # adds list_mensas, get_menu, find_meal, search, fe
 uvx --from git+https://github.com/patrickemoore/mensa-mcp mensa-mcp --version
 ```
 
-Then ask your assistant "What's for lunch at the Polyterrasse today?". The tests run against
-recorded pages (see [docs/development.md](docs/development.md)); a daily workflow also checks
-every canteen against the live sites, and its last run shows on the Actions tab.
+Then ask your assistant "What's for lunch at the Polyterrasse today?".
+
+The tests run against recorded pages (see [docs/development.md](docs/development.md)). A
+daily workflow also checks every canteen against the live sites; its last run is on the
+Actions tab.
 
 ## Good to know
 
-- Read-only: the server only reads public menu pages. It stores nothing about you.
-- Requests are few and cached, and it identifies itself with a User-Agent that links here.
-- food2050 has no public API, so its page format can change. The server then fails with a
-  clear error rather than returning wrong menus, and the daily live check flags it.
-- Allergen data comes from the operators. If you have an allergy, confirm at the counter.
+- It only reads public menu pages and stores nothing about you.
+- Requests are few and cached, and carry a User-Agent that links to this repository.
+- food2050 has no public API, so its page format can change. If it does, the server returns
+  a clear error instead of wrong menus, and the daily live check flags it.
+- Allergen data comes from the operators. If you have an allergy, check at the counter.
 
 More: [design](docs/design.md) · [data and allergens](docs/data.md) ·
-[sources and their rules](docs/sources.md) · [development](docs/development.md)
+[sources and their rules](docs/sources.md) · [hosting](docs/hosting.md) ·
+[cost](docs/cost.md) · [development](docs/development.md)
 
 ## Disclaimer
 
 mensa-mcp is an independent project, not affiliated with UZH, ETH Zurich, ZFV, SV Group or
-food2050. It comes with no warranty; menus, prices and allergens may be wrong or out of date.
-Use it in line with the sources' terms. See [docs/disclaimer.md](docs/disclaimer.md).
+food2050. It comes with no warranty, and menus, prices and allergens may be wrong or out of
+date. Use it in line with the sources' terms. See [docs/disclaimer.md](docs/disclaimer.md).

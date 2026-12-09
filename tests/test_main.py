@@ -33,3 +33,12 @@ def test_serves(monkeypatch: pytest.MonkeyPatch, argv: list[str], expected: dict
     monkeypatch.setattr("mensa_mcp.server.app.build_server", lambda: server)
     assert __main__.main(argv) == 0
     assert server.runs == [expected]
+
+
+def test_http_adds_budget_cap_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    server = FakeServer()
+    installed: list[object] = []
+    monkeypatch.setattr("mensa_mcp.server.app.build_server", lambda: server)
+    monkeypatch.setattr("mensa_mcp.server.budget.install", lambda s, _env: installed.append(s))
+    assert __main__.main(["--http"]) == 0
+    assert installed == [server]

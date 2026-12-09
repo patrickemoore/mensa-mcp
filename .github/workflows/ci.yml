@@ -16,6 +16,9 @@ concurrency:
 
 env:
   UV_LOCKED: "1"
+  MCP_PUBLISHER: v1.8.21
+  # From the release's checksums file; update together with the version.
+  MCP_PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
 
 jobs:
   lint:
@@ -44,6 +47,12 @@ jobs:
         run: uv run deptry src
       - name: Build
         run: uv build
+      - name: MCP Registry metadata
+        run: |
+          curl -fsSLo publisher.tgz "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  publisher.tgz" | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher validate
 
   test:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
@@ -95,6 +104,37 @@ jobs:
             exit 1
           fi
 
+  infra:
+    name: OpenTofu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.11
+          tofu_wrapper: false
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+      - name: Format
+        run: tofu fmt -check -recursive -diff
+      - name: Validate
+        run: |
+          tofu init -backend=false -input=false -lockfile=readonly
+          tofu validate
+      - name: TFLint
+        run: |
+          tflint --init
+          tflint --format=compact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Shell syntax
+        run: bash -n ../scripts/gcp-bootstrap.sh ../scripts/deploy.sh
+
   container:
     name: Container build
     runs-on: ubuntu-latest
@@ -115,7 +155,7 @@ jobs:
   checks:
     name: All checks
     if: always()
-    needs: [lint, test, history, container]
+    needs: [lint, test, history, infra, container]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -133,6 +173,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -147,11 +189,14 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository }}
+          labels: |
+            io.modelcontextprotocol.server.name=io.github.patrickemoore/mensa-mcp
           tags: |
             type=ref,event=branch
             type=sha
             type=semver,pattern={{version}}
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: linux/amd64
@@ -160,3 +205,89 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  pypi:
+    name: Publish to PyPI
+    needs: checks
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Tag, package and registry versions match
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          test "$tag" = "$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          test "$tag" = "$(jq -r .version server.json)"
+          test "$tag" = "$(jq -r '.packages[0].version' server.json)"
+          test "$tag" = "$(python3 -c 'import re; print(re.search(r"__version__ = \"(.+)\"", open("src/mensa_mcp/__init__.py").read())[1])')"
+      - run: uv build
+      - run: uv publish --trusted-publishing always
+
+  registry:
+    name: List in the MCP Registry
+    needs: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish server.json
+        run: |
+          curl -fsSLo publisher.tgz "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  publisher.tgz" | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+  # Rolls the public instance forward to the image just published from main. Runs once the
+  # Google Cloud project is set up (scripts/gcp-bootstrap.sh and the GCP_PROJECT_* variables).
+  deploy:
+    name: Deploy to Cloud Run
+    needs: publish
+    if: github.ref == 'refs/heads/main' && vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    environment:
+      name: cloud-run
+      url: https://mensa-mcp-${{ vars.GCP_PROJECT_NUMBER }}.europe-west6.run.app/mcp
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/mensa-mcp-ops/providers/github
+          service_account: mensa-mcp-ops@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.11
+          tofu_wrapper: false
+      - name: Apply
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          DIGEST: ${{ needs.publish.outputs.digest }}
+        run: bash scripts/deploy.sh "$PROJECT" "patrickemoore/mensa-mcp@$DIGEST"
+      - name: Check the live endpoint
+        run: python3 scripts/remote_smoke.py "$(tofu -chdir=infra output -raw mcp_url)"

@@ -952,6 +952,8 @@ dependencies = [
     { name = "fastmcp" },
     { name = "httpx" },
     { name = "pydantic" },
+    { name = "pyjwt", extra = ["crypto"] },
+    { name = "starlette" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
 
@@ -972,6 +974,8 @@ requires-dist = [
     { name = "fastmcp", specifier = ">=4.2.7" },
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15.1" },
+    { name = "starlette", specifier = ">=1.10.0" },
     { name = "tzdata", marker = "sys_platform == 'win32'", specifier = ">=2025.2" },
 ]
 

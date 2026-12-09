@@ -1,8 +1,7 @@
 """Replace tests/fixtures with this week's responses: ``uv run python scripts/refresh_fixtures.py``.
 
-Runs in the Refresh fixtures workflow, which opens a pull request with the result. It records
-the same canteens as before, for the Wednesday of the current week (next week at weekends),
-and writes that day to ``tests/fixtures/recorded.json`` so the tests follow it.
+Used by the Refresh fixtures workflow. Records the same canteens for this week's Wednesday
+(next week's at weekends) and writes that day to ``tests/fixtures/recorded.json``.
 """
 
 import datetime as dt
@@ -32,19 +31,16 @@ def recorded_day(now: dt.date) -> dt.date:
 def week_pages(day: dt.date) -> dict[str, str]:
     """The food2050 week pages of the recorded canteens."""
     year, week, _ = day.isocalendar()
-    outlets = {outlet.key: outlet for outlet in OUTLETS}
-    urls = {
-        name: f"{BASE}/en{outlets[key].path}?week={week}&year={year}" for name, key in WEEKS.items()
-    }
-    return {name: fetch(url)[1] for name, url in urls.items()}
+    paths = {outlet.key: outlet.path for outlet in OUTLETS}
+    query = f"week={week}&year={year}"
+    return {name: fetch(f"{BASE}/en{paths[key]}?{query}")[1] for name, key in WEEKS.items()}
 
 
 def detail_page(week_page: str, day: dt.date) -> str:
     """The detail page (with prices) of the first dish on ``day`` that has one."""
     urls = [d.url for d in parse.week(week_page, "lunch").get(day.isoformat(), []) if d.url]
     if not urls:
-        msg = f"no dish with a detail page on {day}"
-        raise SystemExit(msg)
+        raise SystemExit(f"no dish with a detail page on {day}")  # noqa: EM102, TRY003
     return fetch(urls[0])[1]
 
 
@@ -54,8 +50,7 @@ def rotas(day: dt.date, keep: set[int]) -> list[dict[str, Any]]:
     found: list[dict[str, Any]] = []
     for first in range(0, 20 * PAGE, PAGE):
         url = f"{COOKPIT}/weeklyrotas?{QUERY}&rs-size={PAGE}&rs-first={first}&valid-after={monday}"
-        batch = json.loads(fetch(url)[1]).get("weekly-rota-array", [])
-        found += batch
+        found += (batch := json.loads(fetch(url)[1]).get("weekly-rota-array", []))
         if len(batch) < PAGE:
             break
     covering = [r for r in found if r["valid-from"] <= day.isoformat() <= r["valid-to"]]
@@ -68,16 +63,34 @@ def write(name: str, data: Any) -> None:  # noqa: ANN401 - any JSON value
     (FIXTURES / name).write_text(text if text.endswith("\n") else text + "\n", "utf-8")
 
 
+def ids(name: str, key: str) -> set[int]:
+    """The facility ids in the current fixture ``name`` (an array under ``key``)."""
+    items = json.loads((FIXTURES / name).read_text("utf-8"))[key]
+    return {item["facility-id"] for item in items}
+
+
+def eth(day: dt.date) -> None:
+    """Re-record the cookpit facilities and rotas of the canteens already recorded."""
+    kept, keep = (
+        ids("eth_facilities.json", "facility-array"),
+        ids("eth_rotas.json", "weekly-rota-array"),
+    )
+    facilities = json.loads(scrub(fetch(FACILITIES)[1]))["facility-array"]
+    write(
+        "eth_facilities.json",
+        {"facility-array": [f for f in facilities if f["facility-id"] in kept]},
+    )
+    write("eth_rotas.json", {"weekly-rota-array": rotas(day, keep)})
+
+
 def main() -> int:
     """Fetch the recorded day's pages and overwrite the fixtures with them."""
     day = recorded_day(today())
-    old = json.loads((FIXTURES / "eth_rotas.json").read_text("utf-8"))["weekly-rota-array"]
     pages = week_pages(day)
     for name, page in pages.items():
         write(name, page)
     write("food_detail.html", detail_page(pages["food_obere_mensa.html"], day))
-    write("eth_facilities.json", scrub(fetch(FACILITIES)[1]))
-    write("eth_rotas.json", {"weekly-rota-array": rotas(day, {r["facility-id"] for r in old})})
+    eth(day)
     write("recorded.json", {"day": day.isoformat()})
     sys.stdout.write(f"Recorded fixtures for {day}\n")
     return 0

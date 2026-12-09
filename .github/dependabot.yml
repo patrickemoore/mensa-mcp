@@ -18,3 +18,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Both Dockerfile stages must share a Python version (the virtualenv is copied across),
+    # so only digests and patch releases are bumped here; a Python upgrade is a manual change.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule:
+      interval: weekly
