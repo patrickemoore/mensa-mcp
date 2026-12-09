@@ -1,0 +1,60 @@
+"""A fake food2050 and cookpit built from recorded responses (week 50 of 2026)."""
+
+from __future__ import annotations
+
+import datetime as dt
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+import httpx
+
+if TYPE_CHECKING:
+    import respx
+
+FIXTURES = Path(__file__).parent / "fixtures"
+DAY = dt.date(2026, 12, 9)  # a Wednesday in the recorded week
+FOOD = "https://app.food2050.ch"
+COOKPIT = "https://idapps.ethz.ch/cookpit-pub-services/v1"
+
+
+def fixture(name: str) -> str:
+    """The text of a recorded response."""
+    return (FIXTURES / name).read_text("utf-8")
+
+
+PAGES = {  # food2050 URL part -> recorded page; other outlets answer 404
+    "/obere-mensa/menu/week/": "food_obere_mensa.html",
+    "~campus-irchel/mensa/menu/week/": "food_mensa_irchel.html",
+    "/items/": "food_detail.html",
+}
+
+
+def food2050(request: httpx.Request) -> httpx.Response:
+    """The recorded food2050 page for ``request``."""
+    url = str(request.url)
+    name = next((page for part, page in PAGES.items() if part in url), None)
+    return httpx.Response(200, text=fixture(name)) if name else httpx.Response(404)
+
+
+def install(router: respx.MockRouter) -> None:
+    """Answer food2050 and cookpit requests from fixtures."""
+    router.get(url__startswith=FOOD).mock(side_effect=food2050)
+    json = {"content-type": "application/json"}
+    router.get(url__startswith=f"{COOKPIT}/facilities").respond(
+        text=fixture("eth_facilities.json"), headers=json
+    )
+    router.get(url__startswith=f"{COOKPIT}/weeklyrotas").respond(
+        text=fixture("eth_rotas.json"), headers=json
+    )
+
+
+def flight_html(*rows: str) -> str:
+    """A page whose RSC payload has ``rows`` (each '<id>:<json>')."""
+    payload = "\n".join(rows) + "\n"
+    escaped = payload.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+    return f'<script>self.__next_f.push([1,"{escaped}"])</script>'
+
+
+def failing(router: respx.MockRouter) -> None:
+    """Every request fails to connect."""
+    router.route().mock(side_effect=httpx.ConnectError("offline"))

@@ -13,6 +13,7 @@ FOOD = "https://app.food2050.ch"
 ZENTRUM = "/zfv/universitat-zurich~campus-zentrum/obere-mensa"
 COOKPIT = "https://idapps.ethz.ch/cookpit-pub-services/v1"
 QUERY = "client-id=ethz-wcms&lang=en"
+ROTAS = f"{COOKPIT}/weeklyrotas?{QUERY}&rs-size=50&valid-after=2026-12-07"
 PAGES = {
     "uzh_locations.html": "https://www.mensa.uzh.ch/en/Standorte-und-Verpflegung.html",
     "zfv_obere_mensa.html": "https://www.zfv.ch/de/essen-gehen/obere-mensa-uzh",
@@ -25,8 +26,8 @@ PAGES = {
     ),
     "food_detail.html": f"{FOOD}/en{ZENTRUM}/items/mittagsverpflegung~unten~farm/2026-12-09",
     "eth_facilities.json": f"{COOKPIT}/facilities?{QUERY}&rs-first=0&rs-size=100",
-    "eth_rotas_0.json": f"{COOKPIT}/weeklyrotas?{QUERY}&rs-first=0&rs-size=50&valid-after=2026-12-07",
-    "eth_rotas_1.json": f"{COOKPIT}/weeklyrotas?{QUERY}&rs-first=50&rs-size=50&valid-after=2026-12-07",
+    "eth_rotas_0.json": f"{ROTAS}&rs-first=0",
+    "eth_rotas_1.json": f"{ROTAS}&rs-first=50",
 }
 PRIVATE = ("manager-surname", "manager-given-name", "phone")
 

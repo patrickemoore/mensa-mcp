@@ -21,14 +21,21 @@ def fetch(url: str) -> tuple[str, str]:
         return response.geturl(), response.read().decode("utf-8")
 
 
-def main() -> int:
-    """Print every menu page linked from the UZH locations page."""
-    slugs = dict.fromkeys(ZFV.findall(fetch(INDEX)[1]))
-    for slug in slugs:
-        frames = dict.fromkeys(FRAME.findall(fetch(f"https://www.zfv.ch/de/essen-gehen/{slug}")[1]))
-        for frame in frames:
+def discover() -> list[dict[str, str]]:
+    """Every menu page: zfv slug, iframe URL and canonical food2050 URL."""
+    found = []
+    for slug in dict.fromkeys(ZFV.findall(fetch(INDEX)[1])):
+        page = fetch(f"https://www.zfv.ch/de/essen-gehen/{slug}")[1]
+        for frame in dict.fromkeys(FRAME.findall(page)):
             final = fetch(frame.replace("&amp;", "&"))[0]
-            sys.stdout.write(json.dumps({"slug": slug, "frame": frame, "final": final}) + "\n")
+            found.append({"slug": slug, "frame": frame, "final": final})
+    return found
+
+
+def main() -> int:
+    """Print every menu page linked from the UZH locations page, one JSON object per line."""
+    for page in discover():
+        sys.stdout.write(json.dumps(page) + "\n")
     return 0
 
 
