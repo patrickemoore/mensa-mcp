@@ -66,7 +66,7 @@ ignore = [
     "PLR2004", # magic values are fine in expected results
     "INP001",  # tests/ is not a package
 ]
-"scripts/**" = ["INP001"] # standalone scripts, not a package
+"{scripts,docs}/**" = ["INP001"] # standalone scripts, not a package
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -79,7 +79,7 @@ strict = true
 python_version = "3.12"
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
-files = ["src", "tests", "scripts"]
+files = ["src", "tests", "scripts", "docs"]
 mypy_path = "tests"
 
 [tool.pytest.ini_options]
