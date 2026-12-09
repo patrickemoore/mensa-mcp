@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.patrickemoore/mensa-mcp",
   "title": "Mensa (UZH and ETH Zurich)",
-  "description": "Today's menus, prices and allergens at UZH and ETH Zurich canteens, no login",
+  "description": "Menus, prices, allergens, opening hours and nutrition at UZH and ETH Zurich canteens",
   "repository": {
     "url": "https://github.com/patrickemoore/mensa-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "mensa-mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
