@@ -1,5 +1,7 @@
+import datetime as dt
+
 import pytest
-from fake_sources import fixture, flight_html
+from fake_sources import DAY, MONDAY, fixture, flight_html
 
 from mensa_mcp.errors import SourceError
 from mensa_mcp.uzh import parse
@@ -7,12 +9,12 @@ from mensa_mcp.uzh import parse
 
 def test_week_reads_every_day() -> None:
     days = parse.week(fixture("food_obere_mensa.html"), "lunch")
-    assert list(days)[:2] == ["2026-12-07", "2026-12-08"]
+    assert list(days)[:2] == [str(MONDAY), str(MONDAY + dt.timedelta(days=1))]
     assert [len(d) for d in days.values()] == [3, 3, 3, 3, 3, 0, 0]
 
 
 def test_dish_fields() -> None:
-    burrito = parse.week(fixture("food_obere_mensa.html"), "lunch")["2026-12-09"][0]
+    burrito = parse.week(fixture("food_obere_mensa.html"), "lunch")[str(DAY)][0]
     assert burrito.name == "SEITAN BURRITO"
     assert burrito.line == "farm"
     assert (burrito.vegan, burrito.vegetarian) == (True, True)

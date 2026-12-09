@@ -1,7 +1,7 @@
 from typing import Any
 
 import pytest
-from fake_sources import DAY
+from fake_sources import DAY, SUNDAY
 from fastmcp import Client
 
 from mensa_mcp.server.app import build_server
@@ -18,17 +18,17 @@ async def call(service: Mensas, tool: str, **arguments: Any) -> Any:  # noqa: AN
 async def test_search_by_canteen_and_dish(service: Mensas, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("mensa_mcp.server.tools.search.today", lambda: DAY)
     found = await call(service, "search", query="Polyterrasse")
-    assert found["results"][0]["id"] == "eth:mensa-polyterrasse@2026-12-09"
+    assert found["results"][0]["id"] == f"eth:mensa-polyterrasse@{DAY}"
     dishes = await call(service, "search", query="raclette")
     assert any(r["title"].endswith("Raclette") for r in dishes["results"])
 
 
 async def test_fetch(service: Mensas) -> None:
-    document = await call(service, "fetch", id="uzh:obere-mensa@2026-12-09")
-    assert document["id"] == "uzh:obere-mensa@2026-12-09"
+    document = await call(service, "fetch", id=f"uzh:obere-mensa@{DAY}")
+    assert document["id"] == f"uzh:obere-mensa@{DAY}"
     assert document["metadata"] == {"provider": "uzh", "campus": "zentrum"}
     assert "SEITAN BURRITO" in document["text"]
-    closed = await call(service, "fetch", id="polyterrasse@2026-12-13")
+    closed = await call(service, "fetch", id=f"polyterrasse@{SUNDAY}")
     assert "No menu published" in closed["text"]
 
 

@@ -1,8 +1,9 @@
-"""A fake food2050 and cookpit built from recorded responses (week 50 of 2026)."""
+"""A fake food2050 and cookpit built from recorded responses (see fixtures/recorded.json)."""
 
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -12,7 +13,9 @@ if TYPE_CHECKING:
     import respx
 
 FIXTURES = Path(__file__).parent / "fixtures"
-DAY = dt.date(2026, 12, 9)  # a Wednesday in the recorded week
+RECORDED = json.loads((FIXTURES / "recorded.json").read_text("utf-8"))
+DAY = dt.date.fromisoformat(RECORDED["day"])  # the Wednesday of the recorded week
+MONDAY, SATURDAY, SUNDAY = (DAY + dt.timedelta(days=n) for n in (-2, 3, 4))
 FOOD = "https://app.food2050.ch"
 COOKPIT = "https://idapps.ethz.ch/cookpit-pub-services/v1"
 

@@ -2,7 +2,7 @@ import datetime as dt
 
 import pytest
 import respx
-from fake_sources import COOKPIT, DAY
+from fake_sources import COOKPIT, DAY, MONDAY, SUNDAY
 
 from mensa_mcp.errors import SourceError
 from mensa_mcp.eth.provider import Eth
@@ -22,12 +22,12 @@ async def test_menu(sources: respx.MockRouter) -> None:
     assert menu.dishes[0].name == "Raclette"
     assert menu.note is None
     rotas = [c for c in sources.calls if "weeklyrotas" in str(c.request.url)]
-    assert "valid-after=2026-12-07" in str(rotas[0].request.url)
+    assert f"valid-after={MONDAY}" in str(rotas[0].request.url)
 
 
 async def test_empty_day(sources: respx.MockRouter) -> None:
     assert sources is not None
-    menu = await Eth(Fetcher()).menu("eth:mensa-polyterrasse", dt.date(2026, 12, 13))
+    menu = await Eth(Fetcher()).menu("eth:mensa-polyterrasse", SUNDAY)
     assert menu.dishes == []
     assert menu.note is not None
 
