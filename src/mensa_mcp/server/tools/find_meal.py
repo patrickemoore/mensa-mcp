@@ -50,6 +50,9 @@ class _FindMeal:
         return await find(self._service, mensas, parse_day(date), filters)
 
 
+TITLE = "Find meals"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[Found]]:
     """The find_meal tool for ``service``."""
     return _FindMeal(service).find_meal

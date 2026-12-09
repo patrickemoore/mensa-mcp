@@ -62,8 +62,9 @@ To run it as a remote connector over streamable HTTP, use
 
 ### Hosted
 
-Nothing to install: add this URL as a custom connector in Claude (Settings → Connectors) or
-ChatGPT, or with `claude mcp add --transport http mensa URL` in Claude Code.
+Nothing to install. In Claude, [add it as a custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Mensa%20MCP&connectorUrl=https%3A%2F%2Fmensa-mcp-995004435250.europe-west6.run.app%2Fmcp)
+(the link fills in the name and URL), or paste this URL under Settings → Connectors in
+Claude or ChatGPT, or run `claude mcp add --transport http mensa URL` in Claude Code.
 
 ```
 https://mensa-mcp-995004435250.europe-west6.run.app/mcp
@@ -78,7 +79,12 @@ spending cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cos
 uvx mensa-mcp --version
 ```
 
-Then ask your assistant "What's for lunch at the Polyterrasse today?".
+Then ask your assistant something like:
+
+- "What's for lunch at the Polyterrasse today?"
+- "Find a vegan lunch under 8 francs on Irchel tomorrow."
+- "Which ETH Zentrum canteens have something without gluten or milk today, and where are they?"
+- "Compare the Obere Mensa and the Untere Mensa menus for Friday."
 
 The tests run against recorded pages (see [docs/development.md](docs/development.md)). A
 daily workflow also checks every canteen against the live sites; its last run is on the
@@ -86,7 +92,7 @@ Actions tab.
 
 ## Good to know
 
-- It only reads public menu pages and stores nothing about you.
+- It only reads public menu pages and keeps nothing about you beyond request logs.
 - Requests are few and cached, and carry a User-Agent that links to this repository.
 - food2050 has no public API, so its page format can change. If it does, the server returns
   a clear error instead of wrong menus, and the daily live check flags it.
@@ -95,6 +101,13 @@ Actions tab.
 More: [design](docs/design.md) · [data and allergens](docs/data.md) ·
 [sources and their rules](docs/sources.md) · [hosting](docs/hosting.md) ·
 [cost](docs/cost.md) · [development](docs/development.md)
+
+## Privacy and support
+
+The hosted server keeps no accounts or tool arguments; Cloud Run keeps standard request logs
+for 30 days. See the [privacy policy](docs/privacy.md). For help, open an
+[issue](https://github.com/patrickemoore/mensa-mcp/issues); report security problems
+privately as described in [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 

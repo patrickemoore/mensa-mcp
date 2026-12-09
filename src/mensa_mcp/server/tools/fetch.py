@@ -26,6 +26,9 @@ class Document(BaseModel):
     metadata: dict[str, str]
 
 
+TITLE = "Read a menu"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[Document]]:
     """The fetch tool for ``service``."""
 

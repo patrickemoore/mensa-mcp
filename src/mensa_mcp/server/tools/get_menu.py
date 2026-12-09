@@ -14,6 +14,9 @@ if TYPE_CHECKING:
     from mensa_mcp.service import Mensas
 
 
+TITLE = "Get a canteen's menu"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[Menu]]:
     """The get_menu tool for ``service``."""
 

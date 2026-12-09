@@ -70,3 +70,10 @@ async def test_nearest_mensa(service: Mensas) -> None:
     ids = [n["mensa"]["id"] for n in found["mensas"]]
     assert ids[0] == "eth:mensa-polyterrasse"
     assert len(ids) <= 2
+
+
+async def test_every_tool_has_a_title(service: Mensas) -> None:
+    async with Client(build_server(service)) as client:
+        tools = await client.list_tools()
+    assert all(t.title and t.annotations and t.annotations.title == t.title for t in tools)
+    assert all(t.annotations and t.annotations.destructive_hint is False for t in tools)

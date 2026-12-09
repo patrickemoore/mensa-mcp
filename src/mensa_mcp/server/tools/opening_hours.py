@@ -26,6 +26,9 @@ async def collect(
     return [at(hours, when) for hours in found]
 
 
+TITLE = "Check opening hours"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[list[Hours]]]:
     """The opening_hours tool for ``service``."""
 

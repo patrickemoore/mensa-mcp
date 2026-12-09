@@ -51,6 +51,9 @@ class _NearestMensa:
         )
 
 
+TITLE = "Find the nearest open canteen"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[Nearest]]:
     """The nearest_mensa tool for ``service``."""
     return _NearestMensa(service).nearest_mensa

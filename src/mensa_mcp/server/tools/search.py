@@ -47,6 +47,9 @@ async def results(service: Mensas, query: str, day: dt.date) -> Results:
     return Results(results=list(found.values()))
 
 
+TITLE = "Search menus"
+
+
 def tool(service: Mensas) -> Callable[..., Awaitable[Results]]:
     """The search tool for ``service``."""
 
