@@ -1,0 +1,72 @@
+name: Refresh fixtures
+
+# Every Monday, re-records the responses the tests replay (scripts/refresh_fixtures.py) and
+# opens or updates a pull request from the fixtures-refresh branch, so the fakes keep up with
+# the real sites. The test results against the new recordings go in the PR body.
+on:
+  schedule:
+    - cron: "41 6 * * 1" # Mondays, once the week's menus are published
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: refresh-fixtures
+
+jobs:
+  refresh:
+    name: Record and propose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: fixtures-refresh
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Record
+        run: uv run python scripts/refresh_fixtures.py
+      - name: Test against the new recordings
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          uv run pytest -q -p no:cacheprovider 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+      - name: Open or update the pull request
+        env:
+          OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          if git diff --quiet -- tests/fixtures; then echo "Fixtures unchanged"; exit 0; fi
+          day=$(jq -r .day tests/fixtures/recorded.json)
+          # Commits carry the maintainer's identity; the CI history check allows no other.
+          git config user.name "Patrick Moore"
+          git config user.email "53632177+patrickemoore@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add tests/fixtures
+          git commit -qm "Refresh recorded fixtures for the week of $day"
+          git push -f origin "$BRANCH"
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "Fresh responses from the live sources for $day, recorded by the Refresh fixtures workflow."
+            echo
+            if [ "$OUTCOME" = success ]; then echo "All tests pass against them."
+            else echo "Some tests fail against them. Update the assertions that name dishes, prices or counts before merging."; fi
+            echo; echo '```'; tail -n 30 "$RUNNER_TEMP/pytest.log"; echo '```'; echo
+            echo "CI does not start on pushes made by a workflow: push a commit to the branch to run it."
+          } > "$body"
+          api="repos/$GITHUB_REPOSITORY/pulls"
+          number=$(gh api "$api?head=$GITHUB_REPOSITORY_OWNER:$BRANCH&state=open" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api -X PATCH "$api/$number" -F "body=@$body" --silent
+          elif ! gh api "$api" -f title="Refresh recorded fixtures" -f head="$BRANCH" -f base=main -F "body=@$body" --silent; then
+            echo "::warning::Could not open a pull request. Allow GitHub Actions to create pull requests in the repository settings; the fixtures are on branch $BRANCH."
+          fi
+      - name: Fail if the new recordings break tests
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "::error::Tests fail against this week's recordings; see the fixtures-refresh pull request."
+          exit 1

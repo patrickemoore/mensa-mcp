@@ -1,7 +1,5 @@
-import datetime as dt
-
 import respx
-from fake_sources import DAY
+from fake_sources import DAY, SATURDAY
 
 from mensa_mcp.fetch import Fetcher
 from mensa_mcp.models import Dish
@@ -21,7 +19,7 @@ async def test_menu_with_prices(sources: respx.MockRouter) -> None:
     assert menu.dishes[0].name == "SEITAN BURRITO"
     assert menu.dishes[0].prices[0].amount == 6.1
     assert menu.note is None
-    assert "week=50&year=2026" in str(sources.calls[0].request.url)
+    assert f"week={DAY.isocalendar().week}&year={DAY.year}" in str(sources.calls[0].request.url)
 
 
 async def test_menu_without_prices(sources: respx.MockRouter) -> None:
@@ -33,7 +31,7 @@ async def test_menu_without_prices(sources: respx.MockRouter) -> None:
 
 async def test_closed_day_has_a_note(sources: respx.MockRouter) -> None:
     assert sources is not None
-    menu = await Uzh(Fetcher()).menu("uzh:obere-mensa", dt.date(2026, 12, 12))
+    menu = await Uzh(Fetcher()).menu("uzh:obere-mensa", SATURDAY)
     assert menu.dishes == []
     assert menu.note is not None
 

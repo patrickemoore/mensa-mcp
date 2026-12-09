@@ -80,7 +80,7 @@ python_version = "3.12"
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 files = ["src", "tests", "scripts", "docs"]
-mypy_path = "tests"
+mypy_path = "tests:scripts"
 
 [tool.pytest.ini_options]
 addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not live"]

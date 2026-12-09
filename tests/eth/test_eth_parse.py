@@ -1,7 +1,7 @@
 import datetime as dt
 import json
 
-from fake_sources import DAY, fixture
+from fake_sources import DAY, SUNDAY, fixture
 
 from mensa_mcp.eth import parse
 
@@ -23,8 +23,8 @@ def test_mensa_campus_from_page_or_postcode() -> None:
 def test_lines_of_a_day() -> None:
     times = parse.day_lines(ROTAS, 9, DAY)
     assert [t["name"] for t in times] == ["Lunch", "Dinner"]
-    assert parse.day_lines(ROTAS, 9, dt.date(2026, 12, 13)) == []  # Sunday
-    assert parse.day_lines(ROTAS, 9, dt.date(2027, 3, 1)) == []  # no rota yet
+    assert parse.day_lines(ROTAS, 9, SUNDAY) == []
+    assert parse.day_lines(ROTAS, 9, DAY + dt.timedelta(days=90)) == []  # no rota yet
 
 
 def test_dishes_of_a_day() -> None:
