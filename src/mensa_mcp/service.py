@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
+import datetime as dt
 from typing import TYPE_CHECKING
 
-from mensa_mcp.errors import UnknownMensaError
+from mensa_mcp.errors import SourceError, UnknownMensaError
 from mensa_mcp.eth.provider import Eth
 from mensa_mcp.fetch import Fetcher
+from mensa_mcp.hours import Hours
 from mensa_mcp.text import slug
 from mensa_mcp.uzh.provider import Uzh
 
 if TYPE_CHECKING:
-    import datetime as dt
+    import builtins
 
     from mensa_mcp.models import Mensa, Menu
 
@@ -48,7 +51,28 @@ class Mensas:
         raise UnknownMensaError(msg)
 
     async def menu(self, mensa: Mensa, day: dt.date, *, with_prices: bool = True) -> Menu:
-        """The menu of ``mensa`` on ``day``; UZH prices cost one request per dish."""
+        """The menu and hours of ``mensa`` on ``day``; UZH prices cost one request per dish."""
         if mensa.provider == "uzh":
-            return await self._uzh.menu(mensa.id, day, with_prices=with_prices)
-        return await self._eth.menu(mensa.id, day)
+            menu = await self._uzh.menu(mensa.id, day, with_prices=with_prices)
+        else:
+            menu = await self._eth.menu(mensa.id, day)
+        return menu.model_copy(update={"hours": await self.hours_or_unknown(mensa, day)})
+
+    async def week(self, mensa: Mensa, day: dt.date) -> builtins.list[Menu]:
+        """The menus of ``mensa`` from Monday to Sunday of ``day``'s week."""
+        monday = day - dt.timedelta(days=day.weekday())
+        days = [monday + dt.timedelta(days=n) for n in range(7)]
+        return list(await asyncio.gather(*(self.menu(mensa, d) for d in days)))
+
+    async def hours(self, mensa: Mensa, day: dt.date) -> Hours:
+        """The opening hours of ``mensa`` on ``day``. Raises SourceError if they can't be read."""
+        provider = self._uzh if mensa.provider == "uzh" else self._eth
+        return await provider.hours(mensa.id, day)
+
+    async def hours_or_unknown(self, mensa: Mensa, day: dt.date) -> Hours:
+        """Like ``hours``, but 'unknown' with the reason when the source fails."""
+        try:
+            return await self.hours(mensa, day)
+        except SourceError as exc:
+            note = f"Opening hours unavailable: {exc}"
+            return Hours(mensa_id=mensa.id, date=day, status="unknown", note=note, source=mensa.url)

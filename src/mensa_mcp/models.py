@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from mensa_mcp.hours import Hours  # noqa: TC001 - pydantic needs it at run time
+
 Group = Literal["student", "staff", "external"]
 Provider = Literal["uzh", "eth"]
 
@@ -45,6 +47,21 @@ class Price(BaseModel):
     currency: str = "CHF"
 
 
+class Nutrition(BaseModel):
+    """Nutrients per 100 g, as the operator publishes them; per serving where known."""
+
+    energy_kcal: float | None = None
+    protein_g: float | None = None
+    fat_g: float | None = None
+    saturated_fat_g: float | None = None
+    carbohydrates_g: float | None = None
+    sugar_g: float | None = None
+    fibre_g: float | None = None
+    salt_g: float | None = None
+    serving_g: float | None = Field(default=None, description="Weight of one serving")
+    serving_kcal: float | None = Field(default=None, description="Energy of one serving")
+
+
 class Dish(BaseModel):
     """One dish on one line (counter) of a menu."""
 
@@ -56,7 +73,11 @@ class Dish(BaseModel):
     vegetarian: bool = False
     allergens: list[str] = Field(default_factory=list, description="Shared vocabulary, see docs")
     prices: list[Price] = Field(default_factory=list)
-    climate: str | None = Field(default=None, description="food2050 climate rating (UZH only)")
+    climate: str | None = Field(default=None, description="food2050 climate rating: LOW to HIGH")
+    co2_kg: float | None = Field(default=None, description="kg CO2-eq per serving (ETH)")
+    eco_score: str | None = Field(default=None, description="ETH eco score, A+ (best) to E")
+    balanced: bool | None = Field(default=None, description="food2050 balanced-plate rating")
+    nutrition: Nutrition | None = None
     url: str | None = None
 
 
@@ -67,6 +88,7 @@ class Menu(BaseModel):
     date: dt.date
     dishes: list[Dish]
     note: str | None = Field(default=None, description="Why the menu is empty, when it is")
+    hours: Hours | None = Field(default=None, description="Opening hours that day")
 
 
 class Hit(BaseModel):

@@ -15,7 +15,10 @@ from http_server import serve
 from mensa_mcp.dates import today
 
 pytestmark = pytest.mark.live
-TOOLS = {"list_mensas", "get_menu", "find_meal", "search", "fetch"}
+TOOLS = {
+    "list_mensas", "get_menu", "get_week", "find_meal", "opening_hours", "nearest_mensa",
+    "search", "fetch",
+}  # fmt: skip
 
 
 @pytest.fixture(scope="module")
@@ -65,3 +68,12 @@ async def test_search_then_fetch(client: Client[Any]) -> None:
     document = await call(client, "fetch", id=results[0]["id"])
     assert document["id"] == results[0]["id"]
     assert document["text"]
+
+
+async def test_week_hours_and_nearest(client: Client[Any]) -> None:
+    week = (await call(client, "get_week", mensa="Polyterrasse"))["result"]
+    assert len(week) == 7
+    hours = (await call(client, "opening_hours", provider="eth"))["result"]
+    assert all(h["status"] in {"open", "closed", "unknown"} for h in hours)
+    near = await call(client, "nearest_mensa", lat=47.3763, lon=8.5477, open_only=False)
+    assert near["mensas"][0]["distance_m"] < 1000

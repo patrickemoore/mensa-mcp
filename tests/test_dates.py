@@ -16,3 +16,17 @@ def test_words_and_iso() -> None:
 def test_bad_date() -> None:
     with pytest.raises(ValueError, match="not a date"):
         dates.parse_day("next friday")
+
+
+def test_times() -> None:
+    today, later = dates.today(), dates.today() + dt.timedelta(days=3)
+    assert dates.parse_time("12:30", later) == dt.time(12, 30)
+    assert dates.parse_time("12.30", later) == dt.time(12, 30)
+    assert dates.parse_time(None, later) is None
+    assert dates.parse_time(None, today) is not None
+    assert dates.parse_time("now", later) is not None
+
+
+def test_bad_time() -> None:
+    with pytest.raises(ValueError, match="not a time"):
+        dates.parse_time("lunchtime", dates.today())

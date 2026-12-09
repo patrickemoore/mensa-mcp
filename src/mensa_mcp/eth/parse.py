@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING, Any
 from mensa_mcp import locations
 from mensa_mcp.allergens import from_cookpit, normalise
 from mensa_mcp.models import Dish, Group, Mensa, Price
+from mensa_mcp.nutrition import from_cookpit as from_cookpit_meal
+from mensa_mcp.nutrition import number
 from mensa_mcp.text import slug
 
 if TYPE_CHECKING:
@@ -81,5 +83,7 @@ def dish(line: str, meal_time: str, meal: dict[str, Any], url: str) -> Dish:
         description=meal.get("description") or "",
         vegan="vegan" in classes, vegetarian=bool(classes & {"vegan", "vegetarian"}),
         allergens=normalise([from_cookpit(a["desc"]) for a in meal.get("allergen-array") or []]),
-        prices=prices, url=url or None,
+        prices=prices, url=url or None, nutrition=from_cookpit_meal(meal),
+        co2_kg=number(meal.get("carbon-dioxide-eq")) or None,
+        eco_score=(meal.get("eco-score") or {}).get("desc-short"),
     )  # fmt: skip

@@ -57,3 +57,18 @@ def test_placeholders_and_shared_prices() -> None:
         None,
     )
     assert [p.group for p in soup.prices] == ["student", "staff", "external", "student", "staff"]
+
+
+def test_dish_nutrition_and_climate() -> None:
+    meal = {
+        "name": "Dal", "energy-outdated": "169", "fat": "6.2", "saturated-fatty-acids": "2.4",
+        "carbohydrates": "22", "sugar": "2.1", "carbon-dioxide-eq": "0.50",
+        "eco-score": {"desc-short": "A-"},
+    }  # fmt: skip
+    dal = parse.dish("Green", "lunch", meal, "")
+    assert (dal.co2_kg, dal.eco_score) == (0.5, "A-")
+    assert dal.nutrition is not None
+    found = dal.nutrition
+    assert (found.energy_kcal, found.fat_g, found.saturated_fat_g) == (169.0, 6.2, 2.4)
+    assert (found.carbohydrates_g, found.sugar_g) == (22.0, 2.1)
+    assert parse.dish("Green", "lunch", {"name": "Bread"}, "").co2_kg is None

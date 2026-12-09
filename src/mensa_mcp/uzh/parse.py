@@ -1,4 +1,4 @@
-"""Turn food2050 pages into dishes and prices."""
+"""Turn food2050 week pages into dishes."""
 
 from __future__ import annotations
 
@@ -7,14 +7,9 @@ from urllib.parse import urljoin
 
 from mensa_mcp.allergens import from_food2050, normalise
 from mensa_mcp.errors import SourceError
-from mensa_mcp.models import Dish, Group, Price
+from mensa_mcp.models import Dish
 from mensa_mcp.uzh import flight
 from mensa_mcp.uzh.outlets import BASE
-
-# Price category names in food2050's English and German pages, by word stem.
-_GROUPS: tuple[tuple[str, Group], ...] = (
-    ("stud", "student"), ("staff", "staff"), ("employ", "staff"), ("mitarb", "staff"),
-)  # fmt: skip
 
 
 def week(html: str, meal: str) -> dict[str, list[Dish]]:
@@ -48,21 +43,6 @@ def dish(item: dict[str, Any], meal: str) -> Dish:
             [from_food2050(a["externalId"]) for a in served.get("allergens") or []]
         ),
         climate=(stats.get("legacyClimateImpact") or {}).get("rating"),
+        balanced=(stats.get("legacyHealthRating") or {}).get("isBalanced"),
         url=urljoin(BASE, item["detailUrl"]) if item.get("detailUrl") else None,
     )
-
-
-def prices(html: str) -> list[Price]:
-    """The prices on a dish's detail page, one per customer group."""
-    found: dict[Group, Price] = {}
-    for price in flight.find_all(flight.rows(html), "ResolvedPrice"):
-        group = _group((price.get("priceCategory") or {}).get("name") or "")
-        found.setdefault(
-            group, Price(group=group, amount=float(price["amount"]), currency=price["currency"])
-        )
-    return list(found.values())
-
-
-def _group(name: str) -> Group:
-    lower = name.lower()
-    return next((group for stem, group in _GROUPS if stem in lower), "external")

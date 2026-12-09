@@ -1,8 +1,11 @@
 import pytest
-from fake_sources import DAY
+import respx
+from fake_sources import DAY, failing
 
 from mensa_mcp.errors import UnknownMensaError
 from mensa_mcp.service import Mensas
+from mensa_mcp.uzh.outlets import OUTLETS
+from mensa_mcp.uzh.provider import mensa
 
 
 async def test_list_filters(service: Mensas) -> None:
@@ -41,3 +44,12 @@ async def test_menu_routes_by_provider(service: Mensas) -> None:
     eth = await service.menu(await service.resolve("polyterrasse"), DAY)
     assert uzh.dishes[0].name == "SEITAN BURRITO"
     assert eth.dishes[0].name == "Raclette"
+
+
+async def test_hours_unknown_when_source_fails() -> None:
+    with respx.mock() as router:
+        failing(router)
+        service = Mensas()
+        hours = await service.hours_or_unknown(mensa(OUTLETS[0]), DAY)
+    assert hours.status == "unknown"
+    assert "could not read www.zfv.ch" in (hours.note or "")

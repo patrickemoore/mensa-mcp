@@ -18,7 +18,10 @@ async def call(service: Mensas, tool: str, **arguments: Any) -> Any:  # noqa: AN
 async def test_tools_are_read_only(service: Mensas) -> None:
     async with Client(build_server(service)) as client:
         tools = await client.list_tools()
-    assert {t.name for t in tools} == {"list_mensas", "get_menu", "find_meal", "search", "fetch"}
+    assert {t.name for t in tools} == {
+        "list_mensas", "get_menu", "get_week", "find_meal", "opening_hours", "nearest_mensa",
+        "search", "fetch",
+    }  # fmt: skip
     assert all(t.annotations and t.annotations.read_only_hint for t in tools)
 
 
@@ -44,3 +47,26 @@ async def test_errors_reach_the_model(service: Mensas) -> None:
         await call(service, "get_menu", mensa="pizza hut")
     with pytest.raises(ToolError, match="not a date"):
         await call(service, "get_menu", mensa="obere mensa", date="someday")
+
+
+async def test_get_week(service: Mensas) -> None:
+    week = (await call(service, "get_week", mensa="Polyterrasse", date=str(DAY)))["result"]
+    assert [m["date"] for m in week][2] == str(DAY)
+    assert len(week) == 7
+    assert week[2]["hours"]["status"] == "open"
+    assert week[5]["hours"]["status"] == "closed"
+
+
+async def test_opening_hours(service: Mensas) -> None:
+    one = await call(service, "opening_hours", mensa="obere mensa", date=str(DAY), time="12:00")
+    assert one["result"][0]["is_open"] is True
+    zentrum = await call(service, "opening_hours", date=str(DAY), campus="zentrum")
+    assert len(zentrum["result"]) > 1
+
+
+async def test_nearest_mensa(service: Mensas) -> None:
+    found = await call(service, "nearest_mensa", lat=47.3762, lon=8.5467, date=str(DAY),
+                       time="12:00", provider="eth", limit=2)  # fmt: skip
+    ids = [n["mensa"]["id"] for n in found["mensas"]]
+    assert ids[0] == "eth:mensa-polyterrasse"
+    assert len(ids) <= 2

@@ -7,13 +7,14 @@ from typing import TYPE_CHECKING
 
 from mensa_mcp.locations import LOCATIONS
 from mensa_mcp.models import Dish, Mensa, Menu
-from mensa_mcp.uzh import parse
+from mensa_mcp.uzh import detail, opening, parse
 from mensa_mcp.uzh.outlets import BASE, OUTLETS, ZFV, Outlet
 
 if TYPE_CHECKING:
     import datetime as dt
 
     from mensa_mcp.fetch import Fetcher
+    from mensa_mcp.hours import Hours
 
 EMPTY = "No menu published for this day (closed, a holiday, or not published yet)."
 
@@ -49,8 +50,13 @@ class Uzh:
         note = None if dishes else EMPTY
         return Menu(mensa=mensa(outlet), date=day, dishes=dishes, note=note)
 
+    async def hours(self, mensa_id: str, day: dt.date) -> Hours:
+        """The opening hours of ``mensa_id`` on ``day``, from its zfv.ch page."""
+        url = mensa(self._outlets[mensa_id]).url
+        return opening.hours(mensa_id, day, await self._fetcher.text(url), url)
+
     async def _priced(self, dish: Dish) -> Dish:
         if dish.url is None:
             return dish
-        found = parse.prices(await self._fetcher.text(dish.url))
-        return dish.model_copy(update={"prices": found})
+        prices, nutrition = detail.read(await self._fetcher.text(dish.url))
+        return dish.model_copy(update={"prices": prices, "nutrition": nutrition})

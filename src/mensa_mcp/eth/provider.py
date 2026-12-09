@@ -7,10 +7,12 @@ from typing import TYPE_CHECKING, Any
 
 from mensa_mcp.errors import SourceError
 from mensa_mcp.eth import parse
+from mensa_mcp.eth.hours import hours
 from mensa_mcp.models import Mensa, Menu
 
 if TYPE_CHECKING:
     from mensa_mcp.fetch import Fetcher
+    from mensa_mcp.hours import Hours
 
 API = "https://idapps.ethz.ch/cookpit-pub-services/v1"
 # The client id ethz.ch's own pages send. Public, but not documented for third parties, so
@@ -35,14 +37,26 @@ class Eth:
 
     async def menu(self, mensa_id: str, day: dt.date) -> Menu:
         """The menu of ``mensa_id`` on ``day``."""
-        facilities = {parse.mensa(f).id: f for f in await self._facilities()}
-        facility = facilities[mensa_id]
-        monday = day - dt.timedelta(days=day.weekday())
-        rotas = await self._fetcher.memo(f"eth-rotas:{monday}", lambda: self._rotas(monday))
+        facility, rotas = await self._facility(mensa_id), await self._week(day)
         times = parse.day_lines(rotas, facility["facility-id"], day)
         dishes = parse.dishes(times, facility.get("facility-url") or "")
         mensa = parse.mensa(facility)
         return Menu(mensa=mensa, date=day, dishes=dishes, note=None if dishes else EMPTY)
+
+    async def hours(self, mensa_id: str, day: dt.date) -> Hours:
+        """The opening hours of ``mensa_id`` on ``day``."""
+        return hours(mensa_id, await self._week(day), await self._facility(mensa_id), day)
+
+    async def _facility(self, mensa_id: str) -> dict[str, Any]:
+        facilities = {parse.mensa(f).id: f for f in await self._facilities()}
+        return facilities[mensa_id]
+
+    async def _week(self, day: dt.date) -> list[dict[str, Any]]:
+        monday = day - dt.timedelta(days=day.weekday())
+        rotas: list[dict[str, Any]] = await self._fetcher.memo(
+            f"eth-rotas:{monday}", lambda: self._rotas(monday)
+        )
+        return rotas
 
     async def _facilities(self) -> list[dict[str, Any]]:
         data = await self._fetcher.json(f"{API}/facilities?{QUERY}&rs-first=0&rs-size=100")

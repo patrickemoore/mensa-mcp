@@ -4,7 +4,9 @@ An [MCP](https://modelcontextprotocol.io) server for the canteens of the Univers
 (UZH) and ETH Zurich. Ask Claude or ChatGPT what's vegan on Irchel today, or for the cheapest
 gluten-free lunch at ETH Zentrum, and it reads the current menus for you.
 
-No account or login is needed, because both universities publish their menus openly.
+It also knows when each canteen is open (closed over Christmas, say), which open canteen is
+nearest to you, and the nutrition and climate ratings the operators publish per dish. No
+account or login is needed, because both universities publish their menus openly.
 
 ![Architecture: an MCP client talks to mensa-mcp, which reads UZH menus from food2050 and ETH menus from cookpit, with a one-hour in-memory cache](https://raw.githubusercontent.com/patrickemoore/mensa-mcp/main/docs/architecture.svg)
 
@@ -19,13 +21,17 @@ Responses are cached for an hour, with at most four requests in flight.
 | Tool | Returns |
 | --- | --- |
 | `list_mensas` | Canteens that publish menus (17 UZH, 15 ETH), by campus or university, with address, coordinates and room |
-| `get_menu` | One canteen's dishes for a day, and where to find it: line, description, vegan or vegetarian, allergens, prices for students, staff and guests |
+| `get_menu` | One canteen's dishes and opening hours for a day, and where to find it: line, description, vegan or vegetarian, allergens, prices, nutrition, climate rating |
+| `get_week` | The same for every day of a week, Monday to Sunday |
 | `find_meal` | Matching dishes across all canteens: campus, text, vegan, vegetarian, allergens to avoid, maximum student price |
+| `opening_hours` | When canteens are open on a day, closures (weekends, public holidays, semester breaks) and whether they are open at a given time |
+| `nearest_mensa` | The canteens closest to a latitude and longitude, with distance and hours, open ones only by default |
 | `search` | Today's menus matching a dish or canteen name (for ChatGPT connectors) |
 | `fetch` | One menu as a text document, by the id `search` returned (for ChatGPT connectors) |
 
 All tools are read-only. Dates default to today in Zurich and accept `YYYY-MM-DD`, `today`
-or `tomorrow`. Allergens use the 14 that Swiss law names, mapped the same way for both
+or `tomorrow`; times default to now. Opening hours come from cookpit for ETH and from each
+canteen's zfv.ch page for UZH. Allergens use the 14 that Swiss law names, mapped the same way for both
 universities, so "no milk" means the same thing at UZH and ETH. See
 [docs/data.md](docs/data.md).
 
