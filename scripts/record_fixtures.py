@@ -29,6 +29,12 @@ PAGES = {
     "eth_rotas_0.json": f"{ROTAS}&rs-first=0",
     "eth_rotas_1.json": f"{ROTAS}&rs-first=50",
 }
+OUTLETS = Path(__file__).parents[1] / "src" / "mensa_mcp" / "uzh" / "outlets.json"
+ZFV = "https://www.zfv.ch/de/essen-gehen/"
+PAGES |= {
+    f"zfv_{slug}.html": f"{ZFV}{slug}"
+    for slug in sorted({row["zfv"] for row in json.loads(OUTLETS.read_text("utf-8"))})
+}
 PRIVATE = ("manager-surname", "manager-given-name", "phone")
 
 
