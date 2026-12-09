@@ -20,7 +20,8 @@ uv run python scripts/check_size.py   # files <= 100 lines, functions <= 20
   `uv run pytest -m live`. `test_live.py` checks every canteen through the service;
   `test_live_http.py` starts `mensa-mcp --http` and calls all five tools through a real MCP
   client, as Claude or ChatGPT would. Set `MENSA_MCP_URL` (e.g. to a deployed `/mcp` URL) to
-  run the same checks against another server.
+  run the same checks against another server; the Live workflow does this for the public
+  Cloud Run instance once it is deployed.
 
 ## Refreshing the fixtures
 
