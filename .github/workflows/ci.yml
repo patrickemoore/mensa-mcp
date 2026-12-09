@@ -254,11 +254,11 @@ jobs:
           ./mcp-publisher publish
 
   # Rolls the public instance forward to the image just published from main. Runs once the
-  # Google Cloud project is set up (scripts/gcp-bootstrap.sh and the GCP_PROJECT_* variables).
+  # Google Cloud project mensa-mcp-zurich, set up with scripts/gcp-bootstrap.sh.
   deploy:
     name: Deploy to Cloud Run
     needs: publish
-    if: github.ref == 'refs/heads/main' && vars.GCP_PROJECT_ID != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -266,7 +266,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: cloud-run
-      url: https://mensa-mcp-${{ vars.GCP_PROJECT_NUMBER }}.europe-west6.run.app/mcp
+      url: https://mensa-mcp-995004435250.europe-west6.run.app/mcp
     permissions:
       contents: read
       id-token: write
@@ -276,9 +276,9 @@ jobs:
           persist-credentials: false
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
-          project_id: ${{ vars.GCP_PROJECT_ID }}
-          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/mensa-mcp-ops/providers/github
-          service_account: mensa-mcp-ops@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+          project_id: mensa-mcp-zurich
+          workload_identity_provider: projects/995004435250/locations/global/workloadIdentityPools/mensa-mcp-ops/providers/github
+          service_account: mensa-mcp-ops@mensa-mcp-zurich.iam.gserviceaccount.com
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
@@ -286,7 +286,7 @@ jobs:
           tofu_wrapper: false
       - name: Apply
         env:
-          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          PROJECT: mensa-mcp-zurich
           DIGEST: ${{ needs.publish.outputs.digest }}
         run: bash scripts/deploy.sh "$PROJECT" "patrickemoore/mensa-mcp@$DIGEST"
       - name: Check the live endpoint
