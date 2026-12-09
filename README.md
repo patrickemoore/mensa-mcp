@@ -6,8 +6,9 @@ vegan options on Irchel, or the cheapest meal at ETH Zentrum without gluten, and
 current menus for you.
 
 It needs no account and no login: both universities publish their menus openly. Run it on
-your own computer, host it as a public connector, or add its tools to another server such as
-[olat-mcp](https://github.com/patrickemoore/olat-mcp).
+your own computer or host it as a public connector.
+
+<!-- mcp-name: io.github.patrickemoore/mensa-mcp -->
 
 ## What it does
 
@@ -54,14 +55,6 @@ For Claude Desktop, add this to `claude_desktop_config.json` and restart it:
 
 To serve it over streamable HTTP instead (for a remote connector), run
 `mensa-mcp --http --host 0.0.0.0 --port 8000`; the endpoint is `/mcp`.
-
-### Inside another server
-
-```python
-from mensa_mcp.server.app import register
-
-register(my_fastmcp_server)  # adds list_mensas, get_menu, find_meal, search, fetch
-```
 
 ## Check that it works
 

@@ -37,8 +37,6 @@ src/mensa_mcp/
   `novalue` is a placeholder for one not announced yet and is skipped.
 - **Only canteens with menus.** ETH facilities with publication type 2 publish opening hours
   only, and five UZH places embed no menu, so neither is listed.
-- **Embeddable.** `register(server)` adds the tools to any FastMCP server, so olat-mcp can
-  include them without running a second server.
 - **Errors.** Source and input errors reach the model as plain messages; anything else is
   masked by FastMCP. `find_meal` lists canteens it could not read under `unavailable`
   instead of failing the whole search.
