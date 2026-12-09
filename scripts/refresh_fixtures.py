@@ -20,6 +20,7 @@ from mensa_mcp.uzh.outlets import BASE, OUTLETS
 FIXTURES = Path(__file__).parents[1] / "tests" / "fixtures"
 WEEKS = {"food_obere_mensa.html": "obere-mensa", "food_mensa_irchel.html": "mensa-irchel"}
 PAGE = 50
+FACILITIES = f"{COOKPIT}/facilities?{QUERY}&rs-first=0&rs-size=100"
 
 
 def recorded_day(now: dt.date) -> dt.date:
@@ -75,7 +76,7 @@ def main() -> int:
     for name, page in pages.items():
         write(name, page)
     write("food_detail.html", detail_page(pages["food_obere_mensa.html"], day))
-    write("eth_facilities.json", scrub(fetch(f"{COOKPIT}/facilities?{QUERY}&rs-size=100")[1]))
+    write("eth_facilities.json", scrub(fetch(FACILITIES)[1]))
     write("eth_rotas.json", {"weekly-rota-array": rotas(day, {r["facility-id"] for r in old})})
     write("recorded.json", {"day": day.isoformat()})
     sys.stdout.write(f"Recorded fixtures for {day}\n")
