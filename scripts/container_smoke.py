@@ -14,7 +14,10 @@ from typing import Any
 TIMEOUT = 60.0
 PORT = 18080  # on the host; the server listens on 8080 in the container
 URL = f"http://127.0.0.1:{PORT}/mcp"
-TOOLS = {"list_mensas", "get_menu", "find_meal", "search", "fetch"}
+TOOLS = {
+    "list_mensas", "get_menu", "get_week", "find_meal", "opening_hours", "nearest_mensa",
+    "search", "fetch",
+}  # fmt: skip
 PARAMS = {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "smoke"}}
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never via a proxy
