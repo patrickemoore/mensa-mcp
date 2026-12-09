@@ -35,7 +35,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then add 
 to Claude Code:
 
 ```sh
-claude mcp add mensa -- uvx --from git+https://github.com/patrickemoore/mensa-mcp mensa-mcp
+claude mcp add mensa -- uvx mensa-mcp
 ```
 
 For Claude Desktop, add this to `claude_desktop_config.json` and restart it:
@@ -45,7 +45,7 @@ For Claude Desktop, add this to `claude_desktop_config.json` and restart it:
   "mcpServers": {
     "mensa": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/patrickemoore/mensa-mcp", "mensa-mcp"]
+      "args": ["mensa-mcp"]
     }
   }
 }
@@ -62,7 +62,7 @@ cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cost.md).
 ## Check that it works
 
 ```sh
-uvx --from git+https://github.com/patrickemoore/mensa-mcp mensa-mcp --version
+uvx mensa-mcp --version
 ```
 
 Then ask your assistant "What's for lunch at the Polyterrasse today?".
