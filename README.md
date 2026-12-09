@@ -56,8 +56,15 @@ To run it as a remote connector over streamable HTTP, use
 
 ### Hosted
 
-A public instance runs on Google Cloud Run in Zurich, scales to zero and has a hard spending
-cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cost.md).
+Nothing to install: add this URL as a custom connector in Claude (Settings → Connectors) or
+ChatGPT, or with `claude mcp add --transport http mensa URL` in Claude Code.
+
+```
+https://mensa-mcp-995004435250.europe-west6.run.app/mcp
+```
+
+It runs on Google Cloud Run in Zurich, needs no sign-in, scales to zero and has a hard
+spending cap; see [docs/hosting.md](docs/hosting.md) and [docs/cost.md](docs/cost.md).
 
 ## Check that it works
 

@@ -18,5 +18,11 @@
         "type": "stdio"
       }
     }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mensa-mcp-995004435250.europe-west6.run.app/mcp"
+    }
   ]
 }
