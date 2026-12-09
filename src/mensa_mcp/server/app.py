@@ -1,4 +1,4 @@
-"""Build the FastMCP server, or add the tools to another one (such as olat-mcp)."""
+"""Build the FastMCP server and add the mensa tools to it."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ TOOLS = (list_mensas, get_menu, find_meal, search, fetch)
 
 
 def register(server: FastMCP, service: Mensas | None = None) -> None:
-    """Add every mensa tool to ``server``; olat-mcp can call this to include them."""
+    """Add every mensa tool to ``server``."""
     service = service or Mensas()
     for module in TOOLS:
         server.tool(module.tool(service), annotations=READ_ONLY)

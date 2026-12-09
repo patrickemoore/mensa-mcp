@@ -11,7 +11,7 @@ from pathlib import Path
 
 MAX_FILE_LINES = 100
 MAX_FUNCTION_LINES = 20
-ROOTS = ("src", "tests", "scripts")
+ROOTS = ("src", "tests", "scripts", "docs")
 
 Function = ast.FunctionDef | ast.AsyncFunctionDef
 
