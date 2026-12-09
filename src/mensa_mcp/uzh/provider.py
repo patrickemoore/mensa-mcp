@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from typing import TYPE_CHECKING
 
+from mensa_mcp.locations import LOCATIONS
 from mensa_mcp.models import Dish, Mensa, Menu
 from mensa_mcp.uzh import parse
 from mensa_mcp.uzh.outlets import BASE, OUTLETS, ZFV, Outlet
@@ -21,7 +22,7 @@ def mensa(outlet: Outlet) -> Mensa:
     """The public description of ``outlet``."""
     return Mensa(
         id=f"uzh:{outlet.key}", name=outlet.name, provider="uzh", campus=outlet.campus,
-        url=f"{ZFV}{outlet.zfv}",
+        url=f"{ZFV}{outlet.zfv}", location=LOCATIONS.get(f"uzh:{outlet.key}"),
     )  # fmt: skip
 
 

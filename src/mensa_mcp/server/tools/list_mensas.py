@@ -18,7 +18,7 @@ def tool(service: Mensas) -> Callable[..., Awaitable[list[Mensa]]]:
 
     @reported
     async def list_mensas(campus: str | None = None, provider: str | None = None) -> list[Mensa]:
-        """List UZH and ETH Zurich canteens that publish menus.
+        """List UZH and ETH Zurich canteens with campus, address, coordinates and room.
 
         Args:
             campus: Only this campus: zentrum, irchel, oerlikon, hoenggerberg or basel.

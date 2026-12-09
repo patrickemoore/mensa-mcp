@@ -1,0 +1,297 @@
+{
+ "eth:alumni-quattro-lounge": {
+  "address": "Stefano-Franscini-Platz 5, 8093 Zürich",
+  "lat": 47.408739,
+  "lon": 8.506854,
+  "building": "HIL",
+  "floor": "D",
+  "room": "57.2",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HIL&floor=D&room=57.2"
+ },
+ "eth:archimedes": {
+  "address": "Gloriastrasse 37/39, 8092 Zürich",
+  "lat": 47.377547,
+  "lon": 8.553408,
+  "building": "GLC",
+  "floor": "E",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=GLC&floor=E"
+ },
+ "eth:clausiusbar": {
+  "address": "Tannenstrasse 3, 8092 Zürich",
+  "lat": 47.377575,
+  "lon": 8.546827,
+  "building": "CLA",
+  "floor": "D",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=CLA&floor=D"
+ },
+ "eth:dozentenfoyer": {
+  "address": "Rämistrasse 101, 8092 Zürich",
+  "lat": 47.37642,
+  "lon": 8.547995,
+  "building": "HG",
+  "floor": "K",
+  "room": "30.5",
+  "note": "Top floor of the ETH main building",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HG&floor=K&room=30.5"
+ },
+ "eth:flavour-kitchen": {
+  "address": "Klingelbergstrasse 48, 4056 Basel",
+  "lat": 47.562595,
+  "lon": 7.580807,
+  "building": "BSS",
+  "floor": "E",
+  "room": "32",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=BSS&floor=E&room=32"
+ },
+ "eth:food-lab": {
+  "address": "Universitätstrasse 6, 8092 Zürich",
+  "lat": 47.37837,
+  "lon": 8.548801,
+  "building": "CAB",
+  "floor": "H",
+  "room": "41",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=CAB&floor=H&room=41"
+ },
+ "eth:food-market": {
+  "address": "Joseph-von-Deschwanden-Platz 1, 8093 Zürich",
+  "lat": 47.408014,
+  "lon": 8.509737,
+  "building": "HPR",
+  "floor": "D",
+  "room": "70.1",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HPR&floor=D&room=70.1"
+ },
+ "eth:fusion-meal": {
+  "address": "Vladimir-Prelog-Weg 10, 8093 Zürich",
+  "lat": 47.407528,
+  "lon": 8.507715,
+  "building": "HCI",
+  "floor": "E",
+  "room": "5",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HCI&floor=E&room=5"
+ },
+ "eth:mendokoro": {
+  "address": "Wolfgang-Pauli-Strasse 14, 8093 Zürich",
+  "lat": 47.40841,
+  "lon": 8.50801,
+  "building": "HPI",
+  "floor": "E",
+  "room": "12.2",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HPI&floor=E&room=12.2"
+ },
+ "eth:mensa-polyterrasse": {
+  "address": "Leonhardstrasse 34, 8092 Zürich",
+  "lat": 47.376194,
+  "lon": 8.546714,
+  "building": "MM",
+  "floor": "B",
+  "room": "79",
+  "note": "Under the Polyterrasse, across from the ETH main building",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=MM&floor=B&room=79"
+ },
+ "eth:octavo": {
+  "address": "Binzmühlestrasse 130, 8050 Zürich",
+  "lat": 47.413253,
+  "lon": 8.537372,
+  "building": "OCT",
+  "floor": "E",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=OCT&floor=E"
+ },
+ "eth:polysnack": {
+  "address": "Rämistrasse 101, 8092 Zürich",
+  "lat": 47.37642,
+  "lon": 8.547995,
+  "building": "HG",
+  "floor": "F",
+  "room": "32",
+  "note": "In the ETH main building",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HG&floor=F&room=32"
+ },
+ "eth:rice-up": {
+  "address": "Wolfgang-Pauli-Strasse 27, 8093 Zürich",
+  "lat": 47.410381,
+  "lon": 8.508163,
+  "building": "HIT",
+  "floor": "E",
+  "room": "31",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=HIT&floor=E&room=31"
+ },
+ "eth:science-lounge": {
+  "address": "Klingelbergstrasse 48, 4056 Basel",
+  "lat": 47.562595,
+  "lon": 7.580807,
+  "building": "BSS",
+  "floor": "K",
+  "room": "14",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=BSS&floor=K&room=14"
+ },
+ "eth:tannenbar": {
+  "address": "Tannenstrasse 7, 8092 Zürich",
+  "lat": 47.377945,
+  "lon": 8.547755,
+  "building": "ML",
+  "floor": "E",
+  "room": "23",
+  "map_url": "https://ethz.ch/en/utils/location.html?building=ML&floor=E&room=23"
+ },
+ "uzh:bim11": {
+  "address": "Binzmühlestrasse 11/13, 8050 Zürich",
+  "lat": 47.413811,
+  "lon": 8.548754,
+  "building": "BIM",
+  "floor": "E",
+  "room": "016",
+  "map_url": "https://www.plaene.uzh.ch/BIM"
+ },
+ "uzh:binzmuehle": {
+  "address": "Binzmühlestrasse 14, 8050 Zürich",
+  "lat": 47.414532,
+  "lon": 8.549137,
+  "building": "BIN",
+  "floor": "1",
+  "room": "E.13",
+  "map_url": "https://www.plaene.uzh.ch/BIN"
+ },
+ "uzh:botanischer-garten": {
+  "address": "Zollikerstrasse 107, 8008 Zürich",
+  "lat": 47.358897,
+  "lon": 8.560108,
+  "building": "BOT",
+  "floor": "0",
+  "room": "40",
+  "note": "In the Botanical Garden",
+  "map_url": "https://www.plaene.uzh.ch/BOT"
+ },
+ "uzh:cityport": {
+  "address": "Affolternstrasse 56, 8050 Zürich",
+  "lat": 47.410822,
+  "lon": 8.540082,
+  "building": "AFL",
+  "floor": "E",
+  "room": "001",
+  "note": "In the Cityport building",
+  "map_url": "https://www.plaene.uzh.ch/AFL"
+ },
+ "uzh:green-kitchen-lab": {
+  "address": "Winterthurerstrasse 190, 8057 Zürich",
+  "lat": 47.397098,
+  "lon": 8.549734,
+  "building": "Y05",
+  "floor": "G",
+  "room": "37",
+  "map_url": "https://www.plaene.uzh.ch/Y05"
+ },
+ "uzh:insieme": {
+  "address": "Rämistrasse 74/2, 8001 Zürich",
+  "lat": 47.373305,
+  "lon": 8.550802,
+  "building": "RAI",
+  "floor": "E",
+  "room": "041",
+  "map_url": "https://www.plaene.uzh.ch/RAI"
+ },
+ "uzh:mensa-irchel": {
+  "address": "Winterthurerstrasse 190, 8057 Zürich",
+  "lat": 47.397138,
+  "lon": 8.548216,
+  "building": "Y21",
+  "floor": "H",
+  "room": "62",
+  "map_url": "https://www.plaene.uzh.ch/Y21"
+ },
+ "uzh:obere-mensa": {
+  "address": "Künstlergasse 10, 8001 Zürich",
+  "lat": 47.373959,
+  "lon": 8.548329,
+  "building": "MEN",
+  "floor": "A",
+  "room": "15",
+  "note": "Upper floor of the Mensa building, next to the UZH main building",
+  "map_url": "https://www.plaene.uzh.ch/MEN"
+ },
+ "uzh:platte-14": {
+  "address": "Plattenstrasse 14/20, 8032 Zürich",
+  "lat": 47.374176,
+  "lon": 8.552626,
+  "building": "PLM",
+  "floor": "E",
+  "room": "001",
+  "map_url": "https://www.plaene.uzh.ch/PLM"
+ },
+ "uzh:raemi-59": {
+  "address": "Rämistrasse 59, 8001 Zürich",
+  "lat": 47.372056,
+  "lon": 8.550049,
+  "building": "RAA",
+  "floor": "E",
+  "room": "04A",
+  "map_url": "https://www.plaene.uzh.ch/RAA"
+ },
+ "uzh:seerose": {
+  "address": "Winterthurerstrasse 190, 8057 Zürich",
+  "lat": 47.397126,
+  "lon": 8.548607,
+  "building": "Y22",
+  "floor": "G",
+  "room": "62A",
+  "map_url": "https://www.plaene.uzh.ch/Y22"
+ },
+ "uzh:seerose-dinner": {
+  "address": "Winterthurerstrasse 190, 8057 Zürich",
+  "lat": 47.397126,
+  "lon": 8.548607,
+  "building": "Y22",
+  "floor": "G",
+  "room": "62A",
+  "map_url": "https://www.plaene.uzh.ch/Y22"
+ },
+ "uzh:the-yard": {
+  "address": "Winterthurerstrasse 196, 8057 Zürich",
+  "lat": 47.397555,
+  "lon": 8.548696,
+  "building": "Y12",
+  "floor": "E",
+  "room": "34",
+  "map_url": "https://www.plaene.uzh.ch/Y12"
+ },
+ "uzh:tierspital": {
+  "address": "Winterthurerstrasse 260, 8057 Zürich",
+  "lat": 47.400371,
+  "lon": 8.552617,
+  "building": "TSA",
+  "floor": "00",
+  "room": "09",
+  "note": "On the Tierspital (Vetsuisse) campus",
+  "map_url": "https://www.plaene.uzh.ch/TSA"
+ },
+ "uzh:untere-mensa": {
+  "address": "Künstlergasse 10, 8001 Zürich",
+  "lat": 47.373959,
+  "lon": 8.548329,
+  "building": "MEN",
+  "floor": "B",
+  "room": "15",
+  "note": "Lower floor of the Mensa building, below the Obere Mensa",
+  "map_url": "https://www.plaene.uzh.ch/MEN"
+ },
+ "uzh:untere-mensa-dinner": {
+  "address": "Künstlergasse 10, 8001 Zürich",
+  "lat": 47.373959,
+  "lon": 8.548329,
+  "building": "MEN",
+  "floor": "B",
+  "room": "15",
+  "note": "Lower floor of the Mensa building, below the Obere Mensa",
+  "map_url": "https://www.plaene.uzh.ch/MEN"
+ },
+ "uzh:zzm": {
+  "address": "Plattenstrasse 11, 8032 Zürich",
+  "lat": 47.374583,
+  "lon": 8.552949,
+  "building": "ZUI",
+  "floor": "E",
+  "room": "01",
+  "note": "In the Centre of Dental Medicine",
+  "map_url": "https://www.plaene.uzh.ch/ZUI"
+ }
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any
 
+from mensa_mcp import locations
 from mensa_mcp.allergens import from_cookpit, normalise
 from mensa_mcp.models import Dish, Group, Mensa, Price
 from mensa_mcp.text import slug
@@ -28,7 +29,9 @@ def mensa(facility: dict[str, Any]) -> Mensa:
     postcode = (facility.get("address-line-3") or "")[:4]
     campus = found.group(1) if found else _POSTCODES.get(postcode, "other")
     name = facility["facility-name"]
-    return Mensa(id=f"eth:{slug(name)}", name=name, provider="eth", campus=campus, url=url)
+    mensa_id = f"eth:{slug(name)}"
+    location = locations.LOCATIONS.get(mensa_id) or locations.from_cookpit(facility)
+    return Mensa(id=mensa_id, name=name, provider="eth", campus=campus, url=url, location=location)
 
 
 def day_lines(rotas: list[dict[str, Any]], facility_id: int, day: dt.date) -> list[Any]:

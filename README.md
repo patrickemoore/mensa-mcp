@@ -18,8 +18,8 @@ Responses are cached for an hour, with at most four requests in flight.
 
 | Tool | Returns |
 | --- | --- |
-| `list_mensas` | Canteens that publish menus (17 UZH, 15 ETH), by campus or university |
-| `get_menu` | One canteen's dishes for a day: line, description, vegan or vegetarian, allergens, prices for students, staff and guests |
+| `list_mensas` | Canteens that publish menus (17 UZH, 15 ETH), by campus or university, with address, coordinates and room |
+| `get_menu` | One canteen's dishes for a day, and where to find it: line, description, vegan or vegetarian, allergens, prices for students, staff and guests |
 | `find_meal` | Matching dishes across all canteens: campus, text, vegan, vegetarian, allergens to avoid, maximum student price |
 | `search` | Today's menus matching a dish or canteen name (for ChatGPT connectors) |
 | `fetch` | One menu as a text document, by the id `search` returned (for ChatGPT connectors) |

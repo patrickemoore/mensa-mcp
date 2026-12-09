@@ -28,6 +28,7 @@ async def test_fetch(service: Mensas) -> None:
     assert document["id"] == f"uzh:obere-mensa@{DAY}"
     assert document["metadata"] == {"provider": "uzh", "campus": "zentrum"}
     assert "SEITAN BURRITO" in document["text"]
+    assert "Where: MEN A 15, Künstlergasse 10" in document["text"]
     closed = await call(service, "fetch", id=f"polyterrasse@{SUNDAY}")
     assert "No menu published" in closed["text"]
 

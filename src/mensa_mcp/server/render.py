@@ -30,5 +30,7 @@ def dish_line(dish: Dish) -> str:
 def menu_text(menu: Menu) -> str:
     """``menu`` as plain text, one dish per line."""
     head = f"{menu.mensa.name} ({menu.mensa.campus}), {menu.date.isoformat()}"
+    if menu.mensa.location:
+        head += f"\nWhere: {menu.mensa.location.where}"
     body = [dish_line(d) for d in menu.dishes] or [menu.note or ""]
     return "\n".join([head, *body])

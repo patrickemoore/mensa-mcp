@@ -12,7 +12,7 @@ FACILITIES = {
 
 
 def test_mensa_campus_from_page_or_postcode() -> None:
-    assert parse.mensa(FACILITIES[9]).model_dump() == {
+    assert parse.mensa(FACILITIES[9]).model_dump(exclude={"location"}) == {
         "id": "eth:mensa-polyterrasse", "name": "Mensa Polyterrasse", "provider": "eth",
         "campus": "zentrum", "url": FACILITIES[9]["facility-url"],
     }  # fmt: skip

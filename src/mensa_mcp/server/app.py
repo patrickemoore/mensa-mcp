@@ -13,6 +13,7 @@ What's for lunch at University of Zurich (UZH) and ETH Zurich canteens.
 
 list_mensas lists canteens; get_menu gives one canteen's dishes for a day; find_meal searches
 every canteen with filters (vegan, allergens, student price). Dates default to today in Zurich.
+Each canteen has a campus and a location: address, coordinates and room (e.g. 'MM B 79').
 Prices are CHF for students, staff and external guests. Allergens use one vocabulary for both
 universities: gluten, crustaceans, eggs, fish, peanuts, soy, milk, nuts, celery, mustard,
 sesame, sulphites, lupin, molluscs. Allergen data comes from the operators; tell users with

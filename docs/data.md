@@ -12,6 +12,23 @@ from the canteen's page on ethz.ch, or its postcode. UZH campuses are set by han
 Untere Mensa and Cafeteria Seerose serve lunch and dinner from separate menus, so each has a
 `-dinner` entry as well.
 
+## Locations
+
+Every canteen carries a `location`: street `address`, `lat`/`lon` (WGS84), the `building`,
+`floor` and `room` as signposted on site, a `where` line that reads like a room sign
+("MM B 79, Leonhardstrasse 34, Under the Polyterrasse, ...") and a `map_url` to the
+university's own plan of that room. They live in `locations.json`, checked by hand in
+December 2026:
+
+- UZH: building, floor, room and building coordinates from the UZH building plans
+  (plaene.uzh.ch), street addresses from each canteen's zfv.ch page.
+- ETH: room codes from each canteen's page on ethz.ch, coordinates from ETH's room locator
+  (ethz.ch/en/utils/location.html), addresses from cookpit.
+
+An ETH canteen that appears in cookpit but not yet in `locations.json` still gets its
+building, floor and address from cookpit, without coordinates. A test fails when the
+canteen list and `locations.json` drift apart.
+
 ## Prices
 
 One entry per customer group: `student`, `staff`, `external`, in CHF. cookpit groups such as

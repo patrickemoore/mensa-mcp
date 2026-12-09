@@ -11,6 +11,19 @@ Group = Literal["student", "staff", "external"]
 Provider = Literal["uzh", "eth"]
 
 
+class Location(BaseModel):
+    """Where a canteen is, down to the room."""
+
+    address: str = Field(description="Street address, e.g. 'Künstlergasse 10, 8001 Zürich'")
+    lat: float | None = Field(default=None, description="Latitude (WGS84)")
+    lon: float | None = Field(default=None, description="Longitude (WGS84)")
+    building: str | None = Field(default=None, description="Building code, e.g. 'MEN', 'MM'")
+    floor: str | None = Field(default=None, description="Floor as signposted, e.g. 'B'")
+    room: str | None = None
+    where: str = Field(description="How to find it, e.g. 'MM B 79, Leonhardstrasse 34'")
+    map_url: str | None = Field(default=None, description="The university's plan of the room")
+
+
 class Mensa(BaseModel):
     """A canteen, or one meal service of it (some serve lunch and dinner separately)."""
 
@@ -21,6 +34,7 @@ class Mensa(BaseModel):
     provider: Provider
     campus: str = Field(description="zentrum, irchel, oerlikon, hoenggerberg, basel or other")
     url: str = Field(description="The operator's public page for this canteen")
+    location: Location | None = None
 
 
 class Price(BaseModel):
