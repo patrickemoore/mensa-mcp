@@ -1,0 +1,48 @@
+name: Ops
+
+# Runs one shell command with gcloud and tofu signed in to the mensa-mcp project, for
+# deploys and checks without a laptop (e.g. `bash scripts/deploy.sh "$PROJECT"`). Needs the
+# one-time grant from scripts/gcp-bootstrap.sh; only a manual run of this file can use it.
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Shell command to run
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Run command
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/mensa-mcp-ops/providers/github
+          service_account: mensa-mcp-ops@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.11
+          tofu_wrapper: false
+      - name: Command
+        env:
+          COMMAND: ${{ inputs.command }}
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+        # Logs of a public repository are public: blank out any Google access
+        # token the command prints.
+        run: |
+          set -o pipefail
+          bash -euo pipefail -c "$COMMAND" 2>&1 | sed -E 's/ya29\.[A-Za-z0-9._-]+/ya29.***/g'

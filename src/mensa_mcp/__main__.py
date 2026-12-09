@@ -24,10 +24,12 @@ def main(argv: list[str] | None = None) -> int:
         args = _parser().parse_args(argv)
     except SystemExit as exc:  # --help, --version and usage errors
         return int(exc.code or 0)
-    from mensa_mcp.server.app import build_server  # noqa: PLC0415 - keeps --version fast
+    from mensa_mcp.server import budget  # noqa: PLC0415 - keeps --version fast
+    from mensa_mcp.server.app import build_server  # noqa: PLC0415
 
     server = build_server()
     if args.http:
+        budget.install(server, os.environ)
         server.run(transport="http", host=args.host, port=args.port, show_banner=False)
     else:
         server.run(show_banner=False)
