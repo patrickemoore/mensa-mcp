@@ -1,0 +1,138 @@
+[
+ {
+  "key": "obere-mensa",
+  "name": "Obere Mensa",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~campus-zentrum/obere-mensa/menu/week/mittagsverpflegung",
+  "zfv": "obere-mensa-uzh",
+  "meal": "lunch"
+ },
+ {
+  "key": "untere-mensa",
+  "name": "Untere Mensa",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~campus-zentrum/untere-mensa/menu/week/mittagsverpflegung",
+  "zfv": "untere-mensa-uzh",
+  "meal": "lunch"
+ },
+ {
+  "key": "untere-mensa-dinner",
+  "name": "Untere Mensa (dinner)",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~campus-zentrum/untere-mensa/menu/week/abendverpflegung",
+  "zfv": "untere-mensa-uzh",
+  "meal": "dinner"
+ },
+ {
+  "key": "raemi-59",
+  "name": "Rämi 59",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~rami-59/rami-59/menu/week/mittagsverpflegung",
+  "zfv": "raemi-59",
+  "meal": "lunch"
+ },
+ {
+  "key": "platte-14",
+  "name": "Platte 14",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~platte-14/platte-14/menu/week/mittagsverpflegung",
+  "zfv": "platte-14",
+  "meal": "lunch"
+ },
+ {
+  "key": "insieme",
+  "name": "Insieme Rämi 74",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~platte-14/insieme/menu/week/mittagsverpflegung",
+  "zfv": "uzh-insieme-raemi74",
+  "meal": "lunch"
+ },
+ {
+  "key": "zzm",
+  "name": "Cafeteria Zentrum für Zahnmedizin",
+  "campus": "zentrum",
+  "path": "/zfv/universitat-zurich~zentrum-fur-zahnmedizin/zzm/menu/week/mittagsverpflegung",
+  "zfv": "cafeteria-zentrum-fuer-zahnmedizin-zzm",
+  "meal": "lunch"
+ },
+ {
+  "key": "mensa-irchel",
+  "name": "Mensa Irchel",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~campus-irchel/mensa/menu/week/mittagsverpflegung",
+  "zfv": "mensa-uzh-irchel",
+  "meal": "lunch"
+ },
+ {
+  "key": "seerose",
+  "name": "Cafeteria Seerose",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~campus-irchel/seerose/menu/week/mittag",
+  "zfv": "cafeteria-uzh-irchel-seerose",
+  "meal": "lunch"
+ },
+ {
+  "key": "seerose-dinner",
+  "name": "Cafeteria Seerose (dinner)",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~campus-irchel/seerose/menu/week/abend",
+  "zfv": "cafeteria-uzh-irchel-seerose",
+  "meal": "dinner"
+ },
+ {
+  "key": "green-kitchen-lab",
+  "name": "Green Kitchen Lab",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~campus-irchel/green-kitchen-lab/menu/week/mittagsverpflegung",
+  "zfv": "uzh-green-kitchen-lab",
+  "meal": "lunch"
+ },
+ {
+  "key": "the-yard",
+  "name": "The Yard",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~campus-irchel~ks-oerlikon/the-yard/menu/week/mittagsverpflegung",
+  "zfv": "yard",
+  "meal": "lunch"
+ },
+ {
+  "key": "tierspital",
+  "name": "Cafeteria Tierspital",
+  "campus": "irchel",
+  "path": "/zfv/universitat-zurich~tierspital-1/tierspital/menu/week/mittagsverpflegung",
+  "zfv": "cafeteria-uzh-tierspital",
+  "meal": "lunch"
+ },
+ {
+  "key": "binzmuehle",
+  "name": "Mensa Binzmühle",
+  "campus": "oerlikon",
+  "path": "/zfv/universitat-zurich~campus-oerlikon/mensa-binzmuhle/menu/week/mittagsverpflegung",
+  "zfv": "mensa-uzh-binzmuehle",
+  "meal": "lunch"
+ },
+ {
+  "key": "bim11",
+  "name": "Mensa BIM11",
+  "campus": "oerlikon",
+  "path": "/zfv/universitat-zurich~campus-oerlikon/bim11/menu/week/mittagsverpflegung",
+  "zfv": "mensa-bim11",
+  "meal": "lunch"
+ },
+ {
+  "key": "cityport",
+  "name": "Cafeteria Cityport",
+  "campus": "oerlikon",
+  "path": "/zfv/universitat-zurich~cityport/cityport/menu/week/mittagsverpflegung",
+  "zfv": "cafeteria-uzh-cityport",
+  "meal": "lunch"
+ },
+ {
+  "key": "botanischer-garten",
+  "name": "Cafeteria Botanischer Garten",
+  "campus": "other",
+  "path": "/zfv/universitat-zurich~botanischer-garten/botanischer-garten/menu/week/mittagsverpflegung",
+  "zfv": "cafeteria-uzh-botanischer-garten",
+  "meal": "lunch"
+ }
+]
