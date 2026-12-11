@@ -1,11 +1,11 @@
 # Privacy policy
 
-Last updated 9 December 2026. This policy covers the hosted mensa-mcp server
+Last updated 9 December 2026. This policy covers the hosted Mensa MCP server
 (`https://mensa-mcp-995004435250.europe-west6.run.app/mcp`) and the `mensa-mcp` package.
 
 ## Who runs it
 
-mensa-mcp is a personal open-source project by Patrick Moore, run from Zurich, Switzerland.
+Mensa MCP is a personal open-source project by Patrick Moore, run from Zurich, Switzerland.
 It is not a company and is not affiliated with UZH, ETH Zurich, ZFV, SV Group or food2050.
 Contact: [GitHub issues](https://github.com/patrickemoore/mensa-mcp/issues), or for anything
 private, [a private security report](https://github.com/patrickemoore/mensa-mcp/security/advisories/new).
