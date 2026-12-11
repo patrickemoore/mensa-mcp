@@ -21,3 +21,4 @@ htmlcov/
 *.tfvars
 !infra/example.tfvars
 .terraform.lock.hcl.bak
+.hypothesis/

@@ -1,5 +1,9 @@
+import json
+
 import pytest
 from fake_sources import fixture, flight_html
+from hypothesis import given
+from hypothesis import strategies as st
 
 from mensa_mcp.errors import SourceError
 from mensa_mcp.uzh import flight
@@ -38,3 +42,16 @@ def test_find_and_find_all_on_a_real_week_page() -> None:
     dishes = flight.find_all(table, "OutletMenuItemDish")
     assert len(dishes) == 15
     assert flight.find(table, "NoSuchType") is None
+
+
+JSON = st.recursive(
+    st.none() | st.booleans() | st.integers() | st.text(),
+    lambda inner: st.lists(inner, max_size=3) | st.dictionaries(st.text(), inner, max_size=3),
+    max_leaves=10,
+)
+
+
+@given(st.dictionaries(st.integers(0, 4095).map("{:x}".format), st.dictionaries(st.text(), JSON)))
+def test_rows_reads_back_any_json_objects(table: dict[str, object]) -> None:
+    lines = [f"{key}:{json.dumps(value, separators=(',', ':'))}" for key, value in table.items()]
+    assert flight.rows(flight_html(*lines)) == table

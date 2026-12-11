@@ -2,6 +2,8 @@ import datetime as dt
 
 import pytest
 from fake_sources import DAY
+from hypothesis import given
+from hypothesis import strategies as st
 
 from mensa_mcp.nearby import check, distance_m, nearest
 from mensa_mcp.service import Mensas
@@ -42,3 +44,13 @@ async def test_open_only_drops_closed(service: Mensas) -> None:
     )
     assert closed.mensas == []
     assert len(every.mensas) == 5
+
+
+LAT = st.floats(-90, 90)
+LON = st.floats(-180, 180)
+
+
+@given(LAT, LON, LAT, LON)
+def test_distance_is_symmetric_and_never_negative(a: float, b: float, c: float, d: float) -> None:
+    assert distance_m(a, b, c, d) == distance_m(c, d, a, b) >= 0
+    assert distance_m(a, b, a, b) == 0

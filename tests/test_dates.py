@@ -1,6 +1,8 @@
 import datetime as dt
 
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from mensa_mcp import dates
 
@@ -30,3 +32,14 @@ def test_times() -> None:
 def test_bad_time() -> None:
     with pytest.raises(ValueError, match="not a time"):
         dates.parse_time("lunchtime", dates.today())
+
+
+@given(st.dates())
+def test_any_iso_date_parses_to_itself(day: dt.date) -> None:
+    assert dates.parse_day(f" {day.isoformat()} ") == day
+
+
+@given(st.times().map(lambda t: t.replace(second=0, microsecond=0)), st.booleans())
+def test_any_time_parses_with_a_colon_or_a_dot(time: dt.time, dot: bool) -> None:  # noqa: FBT001
+    text = time.strftime("%H.%M" if dot else "%H:%M")
+    assert dates.parse_time(text, dt.date(2026, 1, 1)) == time
