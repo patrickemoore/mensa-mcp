@@ -1,6 +1,6 @@
 # Both stages must use the same Python version (3.12), because the virtualenv is copied across.
 # Images are pinned by digest; Dependabot updates the digests.
-FROM ghcr.io/astral-sh/uv:0.13-python3.12-trixie-slim@sha256:0a3b18a4117230da642cf79ce47ce594e8e1f3e281b8f1fdd2222b8bc827c649 AS build
+FROM ghcr.io/astral-sh/uv:0.13-python3.12-trixie-slim@sha256:ec365a157f39e482cbff2db6d2c1959e05ae253afcf06ee75fe9f18028b6dfc8 AS build
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md LICENSE ./
