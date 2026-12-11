@@ -33,6 +33,7 @@ mensa-mcp = "mensa_mcp.__main__:main"
 
 [dependency-groups]
 dev = [
+    "actionlint-py>=1.7.12.25",
     "deptry>=0.23",
     "mypy>=1.18",
     "pytest>=8.4",
@@ -40,6 +41,9 @@ dev = [
     "pytest-cov>=7",
     "respx>=0.22",
     "ruff>=0.14",
+    "shellcheck-py>=0.11.0.1",
+    "shfmt-py>=4.3.0",
+    "twine>=7.0.0",
     "vulture>=2.14",
 ]
 
@@ -84,13 +88,16 @@ files = ["src", "tests", "scripts", "docs"]
 mypy_path = "tests:scripts"
 
 [tool.pytest.ini_options]
-addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not live"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not live and not e2e"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["tests"]
 filterwarnings = ["error"]
-markers = ["live: talks to the real food2050 and ETH services; runs in the Live workflow"]
+markers = [
+    "live: talks to the real food2050 and ETH services; runs in the Live workflow",
+    "e2e: runs the real command as a server; runs in CI's end-to-end job",
+]
 
 [tool.coverage.run]
 source = ["mensa_mcp"]

@@ -1,6 +1,9 @@
 import httpx
+import pytest
 from fastmcp import Client
 from http_server import serve
+
+pytestmark = pytest.mark.e2e
 
 
 async def test_the_command_serves_mcp_over_http() -> None:

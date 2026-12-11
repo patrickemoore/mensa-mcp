@@ -27,7 +27,7 @@ gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleap
 if gcloud projects describe "$P" --format='value(parent.type)' | grep -q organization; then
   gcloud services enable orgpolicy.googleapis.com --project="$P"
   printf 'name: projects/%s/policies/iam.allowedPolicyMemberDomains\nspec:\n  rules:\n  - allowAll: true\n' \
-    "$P" > /tmp/drs.yaml
+    "$P" >/tmp/drs.yaml
   gcloud org-policies set-policy /tmp/drs.yaml --billing-project="$P" ||
     echo "Could not relax domain restricted sharing; the budget may need an org admin."
 fi

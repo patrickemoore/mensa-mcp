@@ -7,8 +7,7 @@ on:
     - cron: "17 5 * * 1-5" # weekdays, before lunch menus are read
   workflow_dispatch:
   push:
-    branches: [main]
-  pull_request:
+    branches: ["**"]
 
 permissions:
   contents: read
