@@ -1,0 +1,63 @@
+{
+ "_columns": "nodes: icon, column, row, label, tech; groups: name, logo, column, first row, last row",
+ "nodes": [
+  [
+   "message-square",
+   0,
+   1,
+   "MCP client",
+   "Claude, ChatGPT"
+  ],
+  [
+   "python",
+   1,
+   1,
+   "Mensa MCP",
+   "Cloud Run or uvx"
+  ],
+  [
+   "wallet",
+   1,
+   0,
+   "Budget cap",
+   "Cloud Billing"
+  ],
+  [
+   "globe",
+   3,
+   0,
+   "food2050",
+   "UZH menus"
+  ],
+  [
+   "globe",
+   3,
+   1,
+   "cookpit",
+   "ETH menus, hours"
+  ],
+  [
+   "globe",
+   3,
+   2,
+   "zfv.ch",
+   "UZH opening hours"
+  ]
+ ],
+ "groups": [
+  [
+   "Google Cloud",
+   "googlecloud",
+   1,
+   0,
+   1
+  ],
+  [
+   "Canteen operators",
+   "",
+   3,
+   0,
+   2
+  ]
+ ]
+}
