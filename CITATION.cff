@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use Mensa MCP in your work, please cite it as below.
+title: Mensa MCP
+abstract: MCP server for menus, opening hours, prices and allergens at UZH and ETH Zurich canteens.
+authors:
+  - family-names: Moore
+    given-names: Patrick
+version: 0.2.0
+date-released: 2026-12-09
+license: Apache-2.0
+repository-code: https://github.com/patrickemoore/mensa-mcp
+keywords:
+  - mcp
+  - model-context-protocol
+  - mensa
+  - uzh
+  - eth-zurich

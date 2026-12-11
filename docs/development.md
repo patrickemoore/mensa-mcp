@@ -14,9 +14,10 @@ uv run python scripts/check_size.py   # files <= 100 lines, functions <= 20
   (recorded in week 50 of 2026). `tests/server/` drives the real FastMCP server through an
   in-memory client against it.
 - `tests/test_http_server.py` starts the real `mensa-mcp --http` command and lists its tools
-  with a FastMCP client over streamable HTTP, on every OS in CI.
+  with a FastMCP client over streamable HTTP. It is marked `e2e` and runs in CI's own
+  end-to-end job: `uv run pytest -m e2e --no-cov`.
 - `tests/live/` talks to the real sites. It is marked `live`, skipped by default, and run by
-  the Live workflow every weekday, on every pull request and on demand:
+  the Live workflow every weekday, on every push and on demand:
   `uv run pytest -m live`. `test_live.py` checks every canteen through the service;
   `test_live_http.py` starts `mensa-mcp --http` and calls all five tools through a real MCP
   client, as Claude or ChatGPT would. Set `MENSA_MCP_URL` (e.g. to a deployed `/mcp` URL) to
@@ -30,7 +31,7 @@ is relative to it. The Refresh fixtures workflow runs every Monday (or on demand
 `scripts/refresh_fixtures.py`, which re-records the same canteens for that week's Wednesday,
 runs the tests against the new recordings, and opens or updates a pull request from the
 `fixtures-refresh` branch with the results. Tests that name dishes, prices or counts may need
-updating before it merges. The Live workflow also runs the recorder on every pull request,
+updating before it merges. The Live workflow also runs the recorder on every push,
 without committing, so a change that breaks it shows up early.
 
 ## Recording raw pages

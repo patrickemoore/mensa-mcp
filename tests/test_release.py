@@ -1,6 +1,7 @@
 """Every place that names the version agrees, so a tag publishes one consistent release."""
 
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -20,3 +21,12 @@ def test_versions_match() -> None:
 def test_readme_names_the_registry_entry() -> None:
     server = json.loads((ROOT / "server.json").read_text("utf-8"))
     assert f"mcp-name: {server['name']}" in (ROOT / "README.md").read_text("utf-8")
+
+
+def test_citation_names_the_version() -> None:
+    citation = (ROOT / "CITATION.cff").read_text("utf-8")
+    assert re.search(r"^version: (.+)$", citation, re.MULTILINE)[1] == __version__  # type: ignore[index]
+
+
+def test_changelog_has_an_entry_for_the_version() -> None:
+    assert f"## {__version__} (" in (ROOT / "CHANGELOG.md").read_text("utf-8")
